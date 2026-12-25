@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Change the clock theme, time format and language. Date format is read-only because the tested clock ignored changes. The language list follows the clock firmware. The language of Home Assistant is independent.
+
 ## 0.6.0
 
 - Start or stop the built-in tuner. Select FM or DAB presets by slot. The selector requires a saved station. Manage presets and scanning in JBL One. Tuning may switch the current audio source.

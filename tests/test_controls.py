@@ -129,3 +129,30 @@ def test_radio():
     for value, code in [(True, 199), (False, 200)]:
         assert radio_state(bytes([4, 3, 121, 1, code])) == {"radio": value}
         assert play_radio("radio", value, b"") == bytes([170, 119, 3, 113, 1, code])
+
+
+def test_clock():
+    from custom_components.jbl_horizon.controls import read_clock, write_clock
+
+    p = bytes.fromhex("8601018901028a01018b01018c030105ff")
+    assert read_clock(p) == dict(
+        theme="theme_1",
+        hour_format="24h",
+        date_format="yyyy-mm-dd",
+        language="en",
+        language_choices=("en", "de"),
+    )
+    assert "language" not in read_clock(p[:-5])
+    for key, v, expected in [
+        ("theme", "theme_8", "860108"),
+        ("hour_format", "12h", "890101"),
+        ("language", "de", "8b0105"),
+    ]:
+        assert write_clock(key, v, p) == bytes.fromhex("aa8803" + expected)
+    for k, v in [
+        ("language", "pl"),
+        ("theme", "theme_9"),
+        ("date_format", "dd-mm-yyyy"),
+    ]:
+        with pytest.raises(ValueError):
+            write_clock(k, v, p)

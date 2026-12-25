@@ -88,7 +88,8 @@ async def exchange(
                     await asyncio.sleep(0.45)
                     return await decode_current(group, (await query(group.query))[3:])
                 return before
-            before = decode(await query(QUERY))
+            display_frame = await query(QUERY)
+            before = decode(display_frame)
             if change:
                 key, value = change
                 command = encode(key, value)
@@ -99,7 +100,11 @@ async def exchange(
             elif full:
                 for group in GROUPS:
                     try:
-                        payload = (await query(group.query))[3:]
+                        payload = (
+                            display_frame
+                            if group.query == QUERY
+                            else await query(group.query)
+                        )[3:]
                         if "station" in group.controls:
                             before.update(
                                 group.decode(payload, before.get("radio_identity"))

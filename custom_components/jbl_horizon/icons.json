@@ -108,6 +108,20 @@
       },
       "station": {
         "default": "mdi:radio-tower"
+      },
+      "theme": {
+        "default": "mdi:palette-outline"
+      },
+      "hour_format": {
+        "default": "mdi:clock-outline"
+      },
+      "language": {
+        "default": "mdi:translate"
+      }
+    },
+    "sensor": {
+      "date_format": {
+        "default": "mdi:calendar"
       }
     }
   }

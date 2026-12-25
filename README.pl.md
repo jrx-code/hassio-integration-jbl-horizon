@@ -57,3 +57,7 @@ Ustaw czas zasypiania, jeden z pięciu odgłosów natury i światło. Zmiana try
 ### Radio i zapisane stacje
 
 Włącz lub zatrzymaj radio. Wybierz stację FM lub DAB według numeru. Lista wymaga zapisania stacji w JBL One. Wyszukiwanie i zapisywanie pozostaje w aplikacji. Wybór stacji może zmienić źródło dźwięku.
+
+### Motyw zegara, język i format daty
+
+Wybierz motyw zegara, format godziny i język. Format daty jest tylko do odczytu, ponieważ zegar ignorował próby zmiany. Lista języków pochodzi z zegara. Język interfejsu Home Assistant ustawiasz osobno.

@@ -131,6 +131,20 @@
       },
       "station": {
         "name": "Saved station"
+      },
+      "theme": {
+        "name": "Clock theme"
+      },
+      "hour_format": {
+        "name": "Time format"
+      },
+      "language": {
+        "name": "Clock language"
+      }
+    },
+    "sensor": {
+      "date_format": {
+        "name": "Date format"
       }
     }
   },

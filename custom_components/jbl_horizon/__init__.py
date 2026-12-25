@@ -18,7 +18,13 @@ from homeassistant.helpers.update_coordinator import (
 from .client import DOMAIN, ERRORS, MODEL, exchange
 from .protocol import Display, Value
 
-PLATFORMS = (Platform.NUMBER, Platform.SWITCH, Platform.TIME, Platform.SELECT)
+PLATFORMS = (
+    Platform.NUMBER,
+    Platform.SWITCH,
+    Platform.TIME,
+    Platform.SELECT,
+    Platform.SENSOR,
+)
 
 
 class HorizonCoordinator(DataUpdateCoordinator[Display]):

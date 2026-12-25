@@ -27,7 +27,7 @@ Select active slots and configure other intervals in JBL One. The switch control
 
 | Feature | Home Assistant integration | JBL One |
 | --- | --- | --- |
-| Display | Manual and bedtime brightness, schedule switch, first interval | Also select active periods, clock theme, time sync, 12/24-hour format, date format and language |
+| Display | Manual and bedtime brightness, schedule switch, first interval, clock theme, 12/24-hour format, date format (read-only) and language | Also select active periods and time sync |
 | Ambient light | Power, brightness and color temperature | Power, brightness and color temperature |
 | Alarms | Two existing alarms, sunrise, wake light and snooze | Time, repeat days, sound, volume, snooze and gradual sunrise light |
 | Sleep | Timer, sound and lighting | Timer, ambient sound and lighting |
@@ -94,3 +94,7 @@ Configure the sleep timer, five nature sounds and sleep light settings. Switchin
 ### Radio and saved stations
 
 Start or stop the built-in tuner. Select FM or DAB presets by slot. The selector requires a saved station. Manage presets and scanning in JBL One. Tuning may switch the current audio source.
+
+### Clock theme, language and date format
+
+Change the clock theme, time format and language. Date format is read-only because the tested clock ignored changes. The language list follows the clock firmware. The language of Home Assistant is independent.

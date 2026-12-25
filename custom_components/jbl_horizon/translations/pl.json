@@ -131,6 +131,20 @@
       },
       "station": {
         "name": "Zapisana stacja"
+      },
+      "theme": {
+        "name": "Motyw zegara"
+      },
+      "hour_format": {
+        "name": "Format godziny"
+      },
+      "language": {
+        "name": "Język zegara"
+      }
+    },
+    "sensor": {
+      "date_format": {
+        "name": "Format daty"
       }
     }
   },

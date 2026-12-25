@@ -371,3 +371,58 @@ GROUPS.extend(
         Group(packet(117, b"\x00"), read_presets, tune, {"station": Control("select")}),
     ]
 )
+
+LANGUAGES = dict(
+    enumerate(
+        "en fr es pt de it nl nb fi ru sv pl sk da ar ja ko zh_tw zh id pt_br es_mx he".split(),
+        1,
+    )
+)
+CLOCK = {
+    "theme": (134, {i: f"theme_{i}" for i in range(1, 9)}),
+    "hour_format": (137, {1: "12h", 2: "24h"}),
+    "date_format": (138, {1: "yyyy-mm-dd", 2: "dd-mm-yyyy"}),
+    "language": (139, LANGUAGES),
+}
+
+
+def read_clock(payload):
+    f = unpack(payload)
+    data = {}
+    for key, (tag, choices) in CLOCK.items():
+        if tag in f and (value := one(f, tag)) in choices:
+            data[key] = choices[value]
+    supported = f.get(140, b"")
+    data["language_choices"] = tuple(
+        LANGUAGES[i] for i in dict.fromkeys(supported) if i in LANGUAGES
+    )
+    if not data["language_choices"]:
+        data.pop("language", None)
+    return data
+
+
+def write_clock(key, value, payload):
+    current = read_clock(payload)
+    if (
+        key == "date_format"
+        or key not in current
+        or (key == "language" and value not in current["language_choices"])
+    ):
+        raise ValueError("Unsupported clock choice")
+    tag, choices = CLOCK[key]
+    return packet(136, field(tag, lookup(choices, value)))
+
+
+GROUPS.append(
+    Group(
+        packet(134, b""),
+        read_clock,
+        write_clock,
+        {
+            k: Control("sensor")
+            if k == "date_format"
+            else Control("select", options=tuple(values.values()))
+            for k, (_, values) in CLOCK.items()
+        },
+    )
+)
