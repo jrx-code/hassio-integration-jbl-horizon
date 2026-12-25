@@ -66,3 +66,33 @@ def test_sunrise():
         }
     with pytest.raises(ValueError):
         write_alarm("alarm1_sunrise", 1, payload)
+
+
+def test_sleep():
+    from custom_components.jbl_horizon.controls import read_sleep, write_sleep
+
+    p = bytes.fromhex("710101730100740164750101760208077701017a020102")
+    current = read_sleep(p)
+    assert current["sleep_minutes"] == 30 and current["sleep_sound"] == "ocean"
+    assert write_sleep("sleep_enabled", False, p) == bytes.fromhex("aa8c03710100")
+    for key, v in (
+        ("sleep_level", 12),
+        ("sleep_temperature", 98),
+        ("sleep_minutes", 60),
+        ("sleep_light", False),
+        ("sleep_mode", "breathing"),
+        ("sleep_sound", "rain"),
+    ):
+        frame = write_sleep(key, v, p)
+        assert frame[:6] == bytes.fromhex("aa8c1a720130")
+        assert read_sleep(frame[6:]) == {**current, key: v}
+    for key, v in (
+        ("sleep_level", -1),
+        ("sleep_minutes", 121),
+        ("sleep_mode", "unknown"),
+        ("sleep_sound", "radio"),
+    ):
+        with pytest.raises(ValueError):
+            write_sleep(key, v, p)
+    with pytest.raises(ValueError):
+        write_sleep("sleep_minutes", 15, p + b"\x80\x01\x00")

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Configure the sleep timer, five nature sounds and sleep light settings. Switching the mode can affect playback. Use JBL One to assign a radio station.
+
 ## 0.4.0
 
 - Control sunrise simulation, wake light and the local start time for each alarm separately. Check the light start after changing the alarm time.

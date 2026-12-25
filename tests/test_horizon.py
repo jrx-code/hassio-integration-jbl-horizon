@@ -98,6 +98,12 @@ class Fake:
 
     async def write_gatt_char(self, uuid, msg, response):
         assert uuid == client.TX and response
+        if msg[1] == 138:
+            self.cb(
+                None,
+                bytes.fromhex("aa8b17710101730100740164750101760208077701017a020102"),
+            )
+            return
         if msg == bytes.fromhex("aa7a00"):
             self.cb(None, bytes.fromhex("aa7b0971010072010c73011b"))
             return
@@ -159,7 +165,7 @@ async def test_lifecycle(hass, enable_custom_integrations, fake):
         ids = {
             s.entity_id for s in hass.states.async_all() if "jbl_horizon" in s.entity_id
         }
-        assert len(ids) == 25
+        assert len(ids) == 32
         coordinator = entry.runtime_data
         with pytest.raises(HomeAssistantError):
             await coordinator.change("night", 4)

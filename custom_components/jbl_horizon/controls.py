@@ -240,3 +240,69 @@ GROUPS.extend(
         ),
     ]
 )
+
+SOUNDS = {1: "forest", 2: "ocean", 3: "rain", 4: "wind_chime", 5: "camp_fire"}
+EFFECTS = {1: "steady", 2: "breathing"}
+SLEEP_TAGS = (113, 115, 116, 117, 118, 119, 122)
+
+
+def read_sleep(payload):
+    f = unpack(payload)
+    if (
+        len(f.get(118, b"")) != 2
+        or len(f.get(122, b"")) != 2
+        or one(f, 117) not in EFFECTS
+    ):
+        raise ValueError("Invalid sleep data")
+    source, index = f[122]
+    return {
+        "sleep_enabled": bool(one(f, 113, 1)),
+        "sleep_level": one(f, 115, 100),
+        "sleep_temperature": one(f, 116, 100),
+        "sleep_mode": EFFECTS[one(f, 117)],
+        "sleep_minutes": int.from_bytes(f[118], "little") // 60,
+        "sleep_light": bool(one(f, 119, 1)),
+        "sleep_sound": SOUNDS.get(index, "other") if source == 1 else "radio",
+    }
+
+
+def write_sleep(key, value, payload):
+    read_sleep(payload)
+    f = unpack(payload)
+    if key == "sleep_enabled":
+        return packet(140, field(113, flag(value)))
+    if set(f) != set(SLEEP_TAGS):
+        raise ValueError("Unknown sleep settings")
+    if key == "sleep_minutes":
+        if type(value) is not int or not 1 <= value <= 120:
+            raise ValueError("Invalid timer")
+        f[118] = (60 * value).to_bytes(2, "little")
+    elif key == "sleep_sound":
+        f[122] = bytes([1, lookup(SOUNDS, value)])
+    elif key == "sleep_mode":
+        f[117] = bytes([lookup(EFFECTS, value)])
+    elif key == "sleep_light":
+        f[119] = bytes([flag(value)])
+    elif key in ("sleep_level", "sleep_temperature"):
+        f[115 if key == "sleep_level" else 116] = bytes([percent(value)])
+    else:
+        raise ValueError("Unknown sleep setting")
+    return packet(140, field(114, 48) + b"".join(field(k, f[k]) for k in SLEEP_TAGS))
+
+
+GROUPS.append(
+    Group(
+        packet(138, b""),
+        read_sleep,
+        write_sleep,
+        {
+            "sleep_enabled": Control("switch"),
+            "sleep_light": Control("switch"),
+            "sleep_level": Control("number", unit="%"),
+            "sleep_temperature": Control("number", unit="%"),
+            "sleep_mode": Control("select", options=tuple(EFFECTS.values())),
+            "sleep_sound": Control("select", options=tuple(SOUNDS.values())),
+            "sleep_minutes": Control("number", low=1, high=120, unit="min"),
+        },
+    )
+)

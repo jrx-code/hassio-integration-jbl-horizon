@@ -41,6 +41,15 @@
       },
       "alarm2_volume": {
         "name": "Budzik 2 – głośność"
+      },
+      "sleep_minutes": {
+        "name": "Czas zasypiania"
+      },
+      "sleep_level": {
+        "name": "Jasność przy zasypianiu"
+      },
+      "sleep_temperature": {
+        "name": "Barwa światła przy zasypianiu"
       }
     },
     "time": {
@@ -90,6 +99,12 @@
       },
       "alarm2_light": {
         "name": "Budzik 2 – światło pobudki"
+      },
+      "sleep_enabled": {
+        "name": "Tryb zasypiania"
+      },
+      "sleep_light": {
+        "name": "Światło przy zasypianiu"
       }
     },
     "select": {
@@ -104,6 +119,12 @@
       },
       "alarm2_sound": {
         "name": "Budzik 2 – dźwięk"
+      },
+      "sleep_sound": {
+        "name": "Dźwięk zasypiania"
+      },
+      "sleep_mode": {
+        "name": "Efekt światła przy zasypianiu"
       }
     }
   },

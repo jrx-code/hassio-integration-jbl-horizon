@@ -42,5 +42,5 @@ class HorizonBrightness(HorizonEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         if int(value) != value:
-            raise ValueError("Whole percentages only")
+            raise ValueError("Whole numbers only")
         await self.coordinator.change(self.key, int(value))

@@ -49,3 +49,7 @@ Zegar zaokrąglił głośność 17 do 15. Suwak używa kroków co trzy punkty. P
 ### Symulacja wschodu słońca dla budzików
 
 Dla każdego budzika ustaw osobno światło pobudki, symulację świtu i godzinę rozpoczęcia. Po przesunięciu pobudki sprawdź godzinę rozjaśniania.
+
+### Zasypianie, dźwięki natury i oświetlenie
+
+Ustaw czas zasypiania, jeden z pięciu odgłosów natury i światło. Zmiana trybu może wpłynąć na odtwarzanie. Stację radiową wybierzesz w JBL One.

@@ -18,6 +18,15 @@
       },
       "alarm2_volume": {
         "default": "mdi:volume-medium"
+      },
+      "sleep_minutes": {
+        "default": "mdi:timer-outline"
+      },
+      "sleep_level": {
+        "default": "mdi:brightness-6"
+      },
+      "sleep_temperature": {
+        "default": "mdi:thermometer"
       }
     },
     "time": {
@@ -67,6 +76,12 @@
       },
       "alarm2_light": {
         "default": "mdi:lightbulb-on-outline"
+      },
+      "sleep_enabled": {
+        "default": "mdi:sleep"
+      },
+      "sleep_light": {
+        "default": "mdi:lightbulb-night-outline"
       }
     },
     "select": {
@@ -81,6 +96,12 @@
       },
       "alarm2_sound": {
         "default": "mdi:music-note"
+      },
+      "sleep_sound": {
+        "default": "mdi:nature"
+      },
+      "sleep_mode": {
+        "default": "mdi:lightbulb-outline"
       }
     }
   }

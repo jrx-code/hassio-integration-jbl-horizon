@@ -41,6 +41,15 @@
       },
       "alarm2_volume": {
         "name": "Alarm 2 volume"
+      },
+      "sleep_minutes": {
+        "name": "Sleep timer"
+      },
+      "sleep_level": {
+        "name": "Sleep brightness"
+      },
+      "sleep_temperature": {
+        "name": "Sleep color temperature"
       }
     },
     "time": {
@@ -90,6 +99,12 @@
       },
       "alarm2_light": {
         "name": "Alarm 2 wake light"
+      },
+      "sleep_enabled": {
+        "name": "Sleep mode"
+      },
+      "sleep_light": {
+        "name": "Sleep light"
       }
     },
     "select": {
@@ -104,6 +119,12 @@
       },
       "alarm2_sound": {
         "name": "Alarm 2 sound"
+      },
+      "sleep_sound": {
+        "name": "Sleep sound"
+      },
+      "sleep_mode": {
+        "name": "Sleep light effect"
       }
     }
   },
