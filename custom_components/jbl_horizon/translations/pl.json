@@ -1,0 +1,56 @@
+{
+  "title": "JBL Horizon 3",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "JBL Horizon 3",
+        "description": "Wybierz zegar w zasięgu adaptera obsługującego połączenia Bluetooth.",
+        "data": {
+          "address": "Zegar"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "JBL Horizon 3",
+        "description": "Dodać sterowanie wyświetlaczem zegara o adresie {address}?"
+      }
+    },
+    "abort": {
+      "already_configured": "Zegar jest już skonfigurowany.",
+      "no_devices_found": "Nie wykryto nowego JBL Horizon 3. Sprawdź zasięg Bluetooth.",
+      "not_supported": "Nieobsługiwany zegar.",
+      "cannot_connect": "Nie można odczytać ustawień. Zamknij JBL One i sprawdź zasięg Bluetooth."
+    }
+  },
+  "entity": {
+    "number": {
+      "brightness": {
+        "name": "Jasność wyświetlacza"
+      },
+      "night": {
+        "name": "Jasność nocna"
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Początek pierwszego przedziału"
+      },
+      "end": {
+        "name": "Koniec pierwszego przedziału"
+      }
+    },
+    "switch": {
+      "bedtime": {
+        "name": "Harmonogram nocny"
+      }
+    }
+  },
+  "exceptions": {
+    "mismatch": {
+      "message": "Zegar zwrócił inną wartość. Sprawdź bieżące ustawienie."
+    },
+    "unconfirmed": {
+      "message": "Brak potwierdzenia przez Bluetooth. Odśwież ustawienia przed ponowną próbą."
+    }
+  }
+}

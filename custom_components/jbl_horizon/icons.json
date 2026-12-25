@@ -1,0 +1,13 @@
+{
+  "entity": {
+    "number": {
+      "brightness": {"default": "mdi:brightness-6"},
+      "night": {"default": "mdi:brightness-3"}
+    },
+    "time": {
+      "start": {"default": "mdi:weather-sunset-down"},
+      "end": {"default": "mdi:weather-sunset-up"}
+    },
+    "switch": {"bedtime": {"default": "mdi:calendar-clock"}}
+  }
+}

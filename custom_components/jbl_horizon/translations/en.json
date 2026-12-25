@@ -1,0 +1,56 @@
+{
+  "title": "JBL Horizon 3",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "JBL Horizon 3",
+        "description": "Choose a clock within range of a connectable Bluetooth adapter.",
+        "data": {
+          "address": "Clock"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "JBL Horizon 3",
+        "description": "Set up display controls for the clock at {address}?"
+      }
+    },
+    "abort": {
+      "already_configured": "Clock already configured.",
+      "no_devices_found": "No new JBL Horizon 3 found. Check Bluetooth coverage.",
+      "not_supported": "Unsupported clock.",
+      "cannot_connect": "Cannot read the display. Close JBL One and check Bluetooth range."
+    }
+  },
+  "entity": {
+    "number": {
+      "brightness": {
+        "name": "Display brightness"
+      },
+      "night": {
+        "name": "Bedtime brightness"
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Bedtime 1 start"
+      },
+      "end": {
+        "name": "Bedtime 1 end"
+      }
+    },
+    "switch": {
+      "bedtime": {
+        "name": "Bedtime schedule"
+      }
+    }
+  },
+  "exceptions": {
+    "mismatch": {
+      "message": "The clock reported a different value. Check the current setting."
+    },
+    "unconfirmed": {
+      "message": "Bluetooth confirmation failed. Refresh the clock before retrying."
+    }
+  }
+}

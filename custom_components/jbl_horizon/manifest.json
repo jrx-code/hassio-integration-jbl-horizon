@@ -1,0 +1,14 @@
+{
+  "domain": "jbl_horizon",
+  "name": "JBL Horizon 3",
+  "bluetooth": [{"local_name": "JBL Horizon 3", "service_data_uuid": "0000fddf-0000-1000-8000-00805f9b34fb", "connectable": true}],
+  "codeowners": ["@jrx-code"],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/jrx-code/hassio-integration-jbl-horizon",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jrx-code/hassio-integration-jbl-horizon/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
