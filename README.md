@@ -31,7 +31,7 @@ Select active slots and configure other intervals in JBL One. The switch control
 | Ambient light | Power, brightness and color temperature | Power, brightness and color temperature |
 | Alarms | Two existing alarms, sunrise, wake light and snooze | Time, repeat days, sound, volume, snooze and gradual sunrise light |
 | Sleep | Timer, sound and lighting | Timer, ambient sound and lighting |
-| Radio | — | Stations, scanning and presets |
+| Radio | Power and saved stations | Stations, scanning and presets |
 
 The list describes JBL One 2.9.4 for Android and the Horizon 3. Options depend on firmware and regional model. Audio playback from Home Assistant requires a separate media player.
 
@@ -90,3 +90,7 @@ Control sunrise simulation, wake light and the local start time for each alarm s
 ### Sleep timer, nature sounds and sleep light
 
 Configure the sleep timer, five nature sounds and sleep light settings. Switching the mode can affect playback. Use JBL One to assign a radio station.
+
+### Radio and saved stations
+
+Start or stop the built-in tuner. Select FM or DAB presets by slot. The selector requires a saved station. Manage presets and scanning in JBL One. Tuning may switch the current audio source.

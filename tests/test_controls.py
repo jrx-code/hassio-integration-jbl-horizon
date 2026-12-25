@@ -96,3 +96,36 @@ def test_sleep():
             write_sleep(key, v, p)
     with pytest.raises(ValueError):
         write_sleep("sleep_minutes", 15, p + b"\x80\x01\x00")
+
+
+def test_radio():
+    from custom_components.jbl_horizon.controls import (
+        play_radio,
+        radio_state,
+        read_presets,
+        tune,
+    )
+
+    fm = bytes.fromhex("7201057304a0860100750101760101770101")
+    dab = bytes.fromhex("720106780401020304750101760102770100")
+    p = b"\x00\x12" + fm + b"\x12" + dab
+    assert read_presets(p, dab[:9])["station"] == "preset_2"
+    assert read_presets(p, b"other")["station"] == "unselected"
+    assert read_presets(p, fm[:9]) == {
+        "station": "preset_1",
+        "station_choices": ("preset_1", "preset_2"),
+    }
+    assert read_presets(b"\x00") == {"station_choices": ()}
+    assert tune("station", "preset_1", p) == bytes.fromhex(
+        "aa770c7101c37201057304a0860100"
+    )
+    assert tune("station", "preset_2", p) == bytes.fromhex(
+        "aa770c7101c3720106780401020304"
+    )
+    with pytest.raises(ValueError):
+        tune("station", "preset_3", p)
+    with pytest.raises(ValueError):
+        read_presets(p + p[1:])
+    for value, code in [(True, 199), (False, 200)]:
+        assert radio_state(bytes([4, 3, 121, 1, code])) == {"radio": value}
+        assert play_radio("radio", value, b"") == bytes([170, 119, 3, 113, 1, code])

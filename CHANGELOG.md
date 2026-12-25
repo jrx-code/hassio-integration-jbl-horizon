@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Start or stop the built-in tuner. Select FM or DAB presets by slot. The selector requires a saved station. Manage presets and scanning in JBL One. Tuning may switch the current audio source.
+
 ## 0.5.0
 
 - Configure the sleep timer, five nature sounds and sleep light settings. Switching the mode can affect playback. Use JBL One to assign a radio station.

@@ -306,3 +306,68 @@ GROUPS.append(
         },
     )
 )
+
+
+def radio_state(payload):
+    rows = records(payload, 4)
+    if len(rows) != 1 or one(rows[0], 121) not in (199, 200):
+        raise ValueError("Missing radio state")
+    data = {"radio": one(rows[0], 121) == 199}
+    row = rows[0]
+    if 114 in row:
+        band = one(row, 114)
+        tag = {5: 115, 6: 120}.get(band)
+        if tag and len(row.get(tag, b"")) == 4:
+            data["radio_identity"] = field(114, band) + field(tag, row[tag])
+    return data
+
+
+def play_radio(key, value, payload):
+    return packet(119, field(113, 199 if flag(value) else 200))
+
+
+def stations(payload):
+    result = {}
+    for row in records(payload, 0):
+        slot = one(row, 118, 100)
+        band = one(row, 114)
+        tag = {5: 115, 6: 120}.get(band)
+        if not slot or not tag or len(row.get(tag, b"")) != 4 or one(row, 117, 1) != 1:
+            raise ValueError("Invalid preset")
+        if slot in result:
+            raise ValueError("Ambiguous preset number")
+        result[slot] = (row, field(114, band) + field(tag, row[tag]))
+    return result
+
+
+def read_presets(payload, current=None):
+    saved = stations(payload)
+    if not saved:
+        return {"station_choices": ()}
+    # The active flag in the preset list can outlive a tuning change.
+    if current is None:
+        raise ValueError("Missing tuner identity")
+    active = [slot for slot, (_, identity) in saved.items() if identity == current]
+    if len(active) > 1:
+        raise ValueError("Ambiguous station")
+    return {
+        "station_choices": tuple(f"preset_{slot}" for slot in sorted(saved)),
+        "station": f"preset_{active[0]}" if active else "unselected",
+    }
+
+
+def tune(key, value, payload):
+    for slot, (_, data) in stations(payload).items():
+        if value == f"preset_{slot}":
+            return packet(119, field(113, 195) + data)
+    raise ValueError("Preset no longer saved")
+
+
+GROUPS.extend(
+    [
+        Group(
+            packet(117, b"\x04"), radio_state, play_radio, {"radio": Control("switch")}
+        ),
+        Group(packet(117, b"\x00"), read_presets, tune, {"station": Control("select")}),
+    ]
+)

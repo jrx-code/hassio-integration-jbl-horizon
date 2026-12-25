@@ -19,7 +19,11 @@ class HorizonChoice(HorizonEntity, SelectEntity):
 
     @property
     def options(self):
-        options = list(controls("select")[self.key].options)
+        options = list(
+            self.coordinator.data.get(
+                self.key + "_choices", controls("select")[self.key].options
+            )
+        )
         if self.current_option and self.current_option not in options:
             options.append(self.current_option)
         return options

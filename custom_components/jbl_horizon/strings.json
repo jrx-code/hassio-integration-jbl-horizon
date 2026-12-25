@@ -105,6 +105,9 @@
       },
       "sleep_light": {
         "name": "Sleep light"
+      },
+      "radio": {
+        "name": "Radio"
       }
     },
     "select": {
@@ -125,6 +128,9 @@
       },
       "sleep_mode": {
         "name": "Sleep light effect"
+      },
+      "station": {
+        "name": "Saved station"
       }
     }
   },

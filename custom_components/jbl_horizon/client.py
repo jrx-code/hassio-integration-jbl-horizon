@@ -60,6 +60,14 @@ async def exchange(
                         ):
                             return frame
 
+            async def decode_current(group, payload):
+                if "station" not in group.controls:
+                    return group.decode(payload)
+                radio = next(g for g in GROUPS if "radio" in g.controls)
+                data = radio.decode((await query(radio.query))[3:])
+                data.update(group.decode(payload, data.get("radio_identity")))
+                return data
+
             group = next(
                 (group for group in GROUPS if change and change[0] in group.controls),
                 None,
@@ -67,7 +75,7 @@ async def exchange(
             if group:
                 key, value = change
                 payload = (await query(group.query))[3:]
-                before = group.decode(payload)
+                before = await decode_current(group, payload)
                 if key.startswith("alarm"):
                     identity = key.split("_")[0] + "_identity"
                     if not previous or previous.get(identity) != before.get(identity):
@@ -78,7 +86,7 @@ async def exchange(
                 if before[key] != value:
                     await client.write_gatt_char(TX, command, response=True)
                     await asyncio.sleep(0.45)
-                    return group.decode((await query(group.query))[3:])
+                    return await decode_current(group, (await query(group.query))[3:])
                 return before
             before = decode(await query(QUERY))
             if change:
@@ -92,7 +100,12 @@ async def exchange(
                 for group in GROUPS:
                     try:
                         payload = (await query(group.query))[3:]
-                        before.update(group.decode(payload))
+                        if "station" in group.controls:
+                            before.update(
+                                group.decode(payload, before.get("radio_identity"))
+                            )
+                        else:
+                            before.update(group.decode(payload))
                     except (TimeoutError, ValueError):
                         continue
             return before

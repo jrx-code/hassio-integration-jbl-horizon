@@ -105,6 +105,9 @@
       },
       "sleep_light": {
         "name": "Światło przy zasypianiu"
+      },
+      "radio": {
+        "name": "Radio"
       }
     },
     "select": {
@@ -125,6 +128,9 @@
       },
       "sleep_mode": {
         "name": "Efekt światła przy zasypianiu"
+      },
+      "station": {
+        "name": "Zapisana stacja"
       }
     }
   },

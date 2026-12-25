@@ -82,6 +82,9 @@
       },
       "sleep_light": {
         "default": "mdi:lightbulb-night-outline"
+      },
+      "radio": {
+        "default": "mdi:radio"
       }
     },
     "select": {
@@ -102,6 +105,9 @@
       },
       "sleep_mode": {
         "default": "mdi:lightbulb-outline"
+      },
+      "station": {
+        "default": "mdi:radio-tower"
       }
     }
   }
