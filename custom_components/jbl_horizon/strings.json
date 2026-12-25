@@ -55,6 +55,12 @@
       },
       "alarm2_time": {
         "name": "Alarm 2 time"
+      },
+      "alarm1_light_time": {
+        "name": "Alarm 1 light start"
+      },
+      "alarm2_light_time": {
+        "name": "Alarm 2 light start"
       }
     },
     "switch": {
@@ -72,6 +78,18 @@
       },
       "alarm2_enabled": {
         "name": "Alarm 2 enabled"
+      },
+      "alarm1_sunrise": {
+        "name": "Alarm 1 sunrise"
+      },
+      "alarm1_light": {
+        "name": "Alarm 1 wake light"
+      },
+      "alarm2_sunrise": {
+        "name": "Alarm 2 sunrise"
+      },
+      "alarm2_light": {
+        "name": "Alarm 2 wake light"
       }
     },
     "select": {

@@ -159,7 +159,7 @@ async def test_lifecycle(hass, enable_custom_integrations, fake):
         ids = {
             s.entity_id for s in hass.states.async_all() if "jbl_horizon" in s.entity_id
         }
-        assert len(ids) == 19
+        assert len(ids) == 25
         coordinator = entry.runtime_data
         with pytest.raises(HomeAssistantError):
             await coordinator.change("night", 4)

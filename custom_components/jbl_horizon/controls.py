@@ -142,6 +142,12 @@ def read_alarms(payload):
         data[p + "time"] = timestamp(r.get(118, b""))
         data[p + "volume"] = one(r, 121, 100)
         data[p + "repeat"] = REPEAT.get(one(r, 116), "custom")
+        if 119 in r:
+            data[p + "sunrise"] = bool(one(r, 119, 1))
+        if 125 in r:
+            data[p + "light"] = bool(one(r, 125, 1))
+        if 124 in r:
+            data[p + "light_time"] = timestamp(r[124])
         sound = r.get(122, b"")
         if len(sound) == 2:
             data[p + "sound"] = (
@@ -165,7 +171,13 @@ def write_alarm(key, value, payload):
         raise ValueError("Missing alarm")
     r = rows[index]
     read_alarms(payload)
-    if what == "enabled":
+    if what == "sunrise":
+        r[119] = bytes([flag(value)])
+    elif what == "light":
+        r[125] = bytes([flag(value)])
+    elif what == "light_time":
+        r[124] = clock_bytes(value)
+    elif what == "enabled":
         r[120] = bytes([flag(value)])
     elif what == "volume":
         if not percent(value) or value % 3:
@@ -207,6 +219,9 @@ ALARM_CONTROLS = {
     f"alarm{i}_{key}": spec
     for i in (1, 2)
     for key, spec in {
+        "sunrise": Control("switch"),
+        "light": Control("switch"),
+        "light_time": Control("time"),
         "enabled": Control("switch"),
         "time": Control("time"),
         "volume": Control("number", low=3, high=99, unit="%", step=3),

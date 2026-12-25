@@ -32,6 +32,12 @@
       },
       "alarm2_time": {
         "default": "mdi:clock-outline"
+      },
+      "alarm1_light_time": {
+        "default": "mdi:clock-start"
+      },
+      "alarm2_light_time": {
+        "default": "mdi:clock-start"
       }
     },
     "switch": {
@@ -49,6 +55,18 @@
       },
       "alarm2_enabled": {
         "default": "mdi:alarm"
+      },
+      "alarm1_sunrise": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "alarm1_light": {
+        "default": "mdi:lightbulb-on-outline"
+      },
+      "alarm2_sunrise": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "alarm2_light": {
+        "default": "mdi:lightbulb-on-outline"
       }
     },
     "select": {

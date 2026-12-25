@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Control sunrise simulation, wake light and the local start time for each alarm separately. Check the light start after changing the alarm time.
+
 ## 0.3.0
 
 - Edit two existing alarms ordered by device ID. Set time, power, volume, one of five tones and daily, once, weekday or weekend repetition. The snooze switch applies to both. Create alarms, select radio sounds or define custom weekdays in JBL One. Changing a custom repeat pattern replaces it.

@@ -29,7 +29,7 @@ Select active slots and configure other intervals in JBL One. The switch control
 | --- | --- | --- |
 | Display | Manual and bedtime brightness, schedule switch, first interval | Also select active periods, clock theme, time sync, 12/24-hour format, date format and language |
 | Ambient light | Power, brightness and color temperature | Power, brightness and color temperature |
-| Alarms | Two existing alarms and snooze | Time, repeat days, sound, volume, snooze and gradual sunrise light |
+| Alarms | Two existing alarms, sunrise, wake light and snooze | Time, repeat days, sound, volume, snooze and gradual sunrise light |
 | Sleep | — | Timer, ambient sound and lighting |
 | Radio | — | Stations, scanning and presets |
 
@@ -82,3 +82,7 @@ Changing either lamp slider also turns the lamp on. The switch reflects the actu
 
 Edit two existing alarms ordered by device ID. Set time, power, volume, one of five tones and daily, once, weekday or weekend repetition. The snooze switch applies to both. Create alarms, select radio sounds or define custom weekdays in JBL One. Changing a custom repeat pattern replaces it.
 The tested clock rounded volume 17 down to 15. Use three-point increments. The returned value is authoritative.
+
+### Sunrise simulation for alarms
+
+Control sunrise simulation, wake light and the local start time for each alarm separately. Check the light start after changing the alarm time.

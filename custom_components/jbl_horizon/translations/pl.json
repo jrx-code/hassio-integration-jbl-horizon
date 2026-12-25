@@ -55,6 +55,12 @@
       },
       "alarm2_time": {
         "name": "Budzik 2 – godzina"
+      },
+      "alarm1_light_time": {
+        "name": "Budzik 1 – początek rozjaśniania"
+      },
+      "alarm2_light_time": {
+        "name": "Budzik 2 – początek rozjaśniania"
       }
     },
     "switch": {
@@ -72,6 +78,18 @@
       },
       "alarm2_enabled": {
         "name": "Budzik 2 – włączony"
+      },
+      "alarm1_sunrise": {
+        "name": "Budzik 1 – symulacja świtu"
+      },
+      "alarm1_light": {
+        "name": "Budzik 1 – światło pobudki"
+      },
+      "alarm2_sunrise": {
+        "name": "Budzik 2 – symulacja świtu"
+      },
+      "alarm2_light": {
+        "name": "Budzik 2 – światło pobudki"
       }
     },
     "select": {

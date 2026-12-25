@@ -45,3 +45,7 @@ Zmiana jasności lub barwy włącza lampkę. Po odczycie przełącznik pokazuje 
 
 Steruj dwoma zapisanymi budzikami według identyfikatora zegara. Ustaw godzinę, włączenie, głośność, jeden z pięciu sygnałów i powtarzanie. Drzemka jest wspólna. Dodawanie budzików, wybór radia i własnych dni pozostają w JBL One. Zmiana trybu powtarzania zastępuje własny zestaw dni.
 Zegar zaokrąglił głośność 17 do 15. Suwak używa kroków co trzy punkty. Po każdej zmianie sprawdź odczyt z zegara.
+
+### Symulacja wschodu słońca dla budzików
+
+Dla każdego budzika ustaw osobno światło pobudki, symulację świtu i godzinę rozpoczęcia. Po przesunięciu pobudki sprawdź godzinę rozjaśniania.

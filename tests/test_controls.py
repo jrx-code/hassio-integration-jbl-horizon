@@ -45,3 +45,24 @@ def test_alarms():
 
     with pytest.raises(ValueError):
         write_alarm("alarm1_volume", 17, payload)
+
+
+def test_sunrise():
+    from datetime import time
+
+    from custom_components.jbl_horizon.controls import read_alarms, write_alarm
+
+    row = bytes.fromhex(
+        "720201007301027401037603060a007701017801007901107a0202047c03053b007d0101"
+    )
+    payload = bytes([0, len(row)]) + row
+    original = read_alarms(payload)
+    assert original["alarm1_light_time"] == time(5, 59)
+    for k, v in (("sunrise", False), ("light", False), ("light_time", time(5, 55))):
+        data = write_alarm("alarm1_" + k, v, payload)[6:]
+        assert read_alarms(bytes([0, len(data)]) + data) == {
+            **original,
+            "alarm1_" + k: v,
+        }
+    with pytest.raises(ValueError):
+        write_alarm("alarm1_sunrise", 1, payload)
