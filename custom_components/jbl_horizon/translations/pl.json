@@ -29,6 +29,12 @@
       },
       "night": {
         "name": "Jasność nocna"
+      },
+      "lamp_level": {
+        "name": "Jasność lampki"
+      },
+      "lamp_temperature": {
+        "name": "Temperatura barwowa lampki"
       }
     },
     "time": {
@@ -42,6 +48,9 @@
     "switch": {
       "bedtime": {
         "name": "Harmonogram nocny"
+      },
+      "lamp": {
+        "name": "Lampka"
       }
     }
   },

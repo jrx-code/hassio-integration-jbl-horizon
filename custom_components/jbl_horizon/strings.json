@@ -29,6 +29,12 @@
       },
       "night": {
         "name": "Bedtime brightness"
+      },
+      "lamp_level": {
+        "name": "Lamp brightness"
+      },
+      "lamp_temperature": {
+        "name": "Lamp color temperature"
       }
     },
     "time": {
@@ -42,6 +48,9 @@
     "switch": {
       "bedtime": {
         "name": "Bedtime schedule"
+      },
+      "lamp": {
+        "name": "Ambient light"
       }
     }
   },

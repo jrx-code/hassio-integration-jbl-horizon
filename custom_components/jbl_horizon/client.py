@@ -8,6 +8,7 @@ from bleak_retry_connector import establish_connection
 from homeassistant.components import bluetooth
 from homeassistant.core import HomeAssistant
 
+from .controls import GROUPS
 from .protocol import QUERY, Display, Value, decode, encode
 
 DOMAIN = "jbl_horizon"
@@ -23,7 +24,11 @@ def matches(info: bluetooth.BluetoothServiceInfoBleak) -> bool:
 
 
 async def exchange(
-    hass: HomeAssistant, address: str, change: tuple[str, Value] | None = None
+    hass: HomeAssistant,
+    address: str,
+    change: tuple[str, Value] | None = None,
+    *,
+    full: bool = False,
 ) -> Display:
     """Never replay writes on a missing acknowledgement."""
     info = bluetooth.async_last_service_info(hass, address, connectable=True)
@@ -37,27 +42,55 @@ async def exchange(
             replies: asyncio.Queue[bytes] = asyncio.Queue()
 
             def receive(_, data: bytearray) -> None:
-                if data[:2] == b"\xaa\x87":
+                if len(data) >= 3 and data[0] == 170 and data[2] == len(data) - 3:
                     replies.put_nowait(bytes(data))
 
             await client.start_notify(RX, receive)
 
-            async def query() -> Display:
+            async def query(request: bytes) -> bytes:
                 while not replies.empty():
                     replies.get_nowait()
-                await client.write_gatt_char(TX, QUERY, response=True)
-                return decode(await asyncio.wait_for(replies.get(), 6))
+                await client.write_gatt_char(TX, request, response=True)
+                async with asyncio.timeout(4):
+                    while True:
+                        frame = await replies.get()
+                        if frame[1] == request[1] + 1 and (
+                            len(request) == 3 or frame[3:4] == request[3:4]
+                        ):
+                            return frame
 
-            before = await query()
-            if change is None:
+            group = next(
+                (group for group in GROUPS if change and change[0] in group.controls),
+                None,
+            )
+            if group:
+                key, value = change
+                payload = (await query(group.query))[3:]
+                before = group.decode(payload)
+                command = group.encode(key, value, payload)
+                if key not in before:
+                    raise ValueError("Unavailable setting")
+                if before[key] != value:
+                    await client.write_gatt_char(TX, command, response=True)
+                    await asyncio.sleep(0.45)
+                    return group.decode((await query(group.query))[3:])
                 return before
-            key, value = change
-            packet = encode(key, value)
-            if before[key] == value:
-                return before
-            await client.write_gatt_char(TX, packet, response=True)
-            await asyncio.sleep(0.45)
-            return await query()
+            before = decode(await query(QUERY))
+            if change:
+                key, value = change
+                command = encode(key, value)
+                if before[key] != value:
+                    await client.write_gatt_char(TX, command, response=True)
+                    await asyncio.sleep(0.45)
+                    return decode(await query(QUERY))
+            elif full:
+                for group in GROUPS:
+                    try:
+                        payload = (await query(group.query))[3:]
+                        before.update(group.decode(payload))
+                    except (TimeoutError, ValueError):
+                        continue
+            return before
         finally:
             with suppress(BleakError, OSError, TimeoutError):
                 async with asyncio.timeout(4):

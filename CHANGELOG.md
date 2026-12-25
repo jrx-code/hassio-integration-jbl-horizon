@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Switch ambient light on or off and adjust brightness and color temperature independently on the clock's native 0–100 scale.
+
 ## 0.1.1
 
 - Replace the generic clock with a transparent photographic rendering of the black Horizon 3 at 256 and 512 pixels.

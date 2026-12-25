@@ -1,13 +1,34 @@
 {
   "entity": {
     "number": {
-      "brightness": {"default": "mdi:brightness-6"},
-      "night": {"default": "mdi:brightness-3"}
+      "brightness": {
+        "default": "mdi:brightness-6"
+      },
+      "night": {
+        "default": "mdi:brightness-3"
+      },
+      "lamp_level": {
+        "default": "mdi:brightness-6"
+      },
+      "lamp_temperature": {
+        "default": "mdi:thermometer"
+      }
     },
     "time": {
-      "start": {"default": "mdi:weather-sunset-down"},
-      "end": {"default": "mdi:weather-sunset-up"}
+      "start": {
+        "default": "mdi:weather-sunset-down"
+      },
+      "end": {
+        "default": "mdi:weather-sunset-up"
+      }
     },
-    "switch": {"bedtime": {"default": "mdi:calendar-clock"}}
+    "switch": {
+      "bedtime": {
+        "default": "mdi:calendar-clock"
+      },
+      "lamp": {
+        "default": "mdi:lamp"
+      }
+    }
   }
 }

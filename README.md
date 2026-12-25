@@ -21,14 +21,14 @@ Control the clock display over local Bluetooth Low Energy. Set a dim level at ni
 | Bedtime schedule | Enable or disable the clock's built-in schedule globally |
 | Bedtime 1 start / end | First interval, local clock time, one-minute resolution |
 
-Select active slots and configure other intervals in JBL One. The switch controls the whole schedule. Times can cross midnight. Alarms, ambient lighting, pairing and audio playback are outside this integration.
+Select active slots and configure other intervals in JBL One. The switch controls the whole schedule. Times can cross midnight. Pairing and music playback are handled separately.
 
-### Other controls in JBL One
+### Feature coverage
 
 | Feature | Home Assistant integration | JBL One |
 | --- | --- | --- |
 | Display | Manual and bedtime brightness, schedule switch, first interval | Also select active periods, clock theme, time sync, 12/24-hour format, date format and language |
-| Ambient light | — | Power, brightness and color temperature |
+| Ambient light | Power, brightness and color temperature | Power, brightness and color temperature |
 | Alarms | — | Time, repeat days, sound, volume, snooze and gradual sunrise light |
 | Sleep | — | Timer, ambient sound and lighting |
 | Radio | — | Stations, scanning and presets |
@@ -71,3 +71,9 @@ Use Python 3.14 in a virtual environment. Run `pip install -r requirements-test.
 Independent community integration. JBL is a trademark of its respective owner. MIT license.
 
 The icon is a new AI-generated product illustration based on the [JBL Horizon 3 product reference](https://jp.jbl.com/HORIZON-3-FM.html).
+
+### Ambient light power, brightness and color temperature
+
+Switch ambient light on or off and adjust brightness and color temperature independently on the clock's native 0–100 scale.
+
+Changing either lamp slider also turns the lamp on. The switch reflects the actual power state after readback. Switch it off again to keep the new level for later.

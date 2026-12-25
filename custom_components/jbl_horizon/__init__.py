@@ -37,7 +37,7 @@ class HorizonCoordinator(DataUpdateCoordinator[Display]):
     async def _async_update_data(self) -> Display:
         async with self.lock:
             try:
-                return await exchange(self.hass, self.address)
+                return await exchange(self.hass, self.address, full=True)
             except ERRORS as err:
                 raise UpdateFailed("Cannot read the display over Bluetooth") from err
 
@@ -50,8 +50,8 @@ class HorizonCoordinator(DataUpdateCoordinator[Display]):
                 raise HomeAssistantError(
                     translation_domain=DOMAIN, translation_key="unconfirmed"
                 ) from err
-            self.async_set_updated_data(actual)
-            if actual[key] != value:
+            self.async_set_updated_data({**self.data, **actual})
+            if actual.get(key) != value:
                 raise HomeAssistantError(
                     translation_domain=DOMAIN, translation_key="mismatch"
                 )
@@ -62,6 +62,10 @@ type HorizonEntry = ConfigEntry[HorizonCoordinator]
 
 class HorizonEntity(CoordinatorEntity[HorizonCoordinator]):
     _attr_has_entity_name = True
+
+    @property
+    def available(self):
+        return super().available and self.key in self.coordinator.data
 
     def __init__(self, coordinator: HorizonCoordinator, key: str):
         super().__init__(coordinator)

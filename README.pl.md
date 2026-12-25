@@ -21,9 +21,9 @@ Jeżeli nocne 1% świeci zbyt mocno, wyłącz harmonogram w zegarze i użyj [prz
 
 Odczyt odbywa się co pięć minut i po zmianie. Jeśli zabraknie potwierdzenia, odśwież stan przed kolejną próbą. Zamknij JBL One lub przesuń adapter bliżej. Po usunięciu integracji zegar zachowa nastawy.
 
-Odczyt Bluetooth sprawdzono na JBL Horizon 3 z firmware 26.42.5. Do testów sterowania w HA użyto symulatora. Zmiany jasności na sprzęcie i jednoczesne odtwarzanie muzyki wymagają jeszcze potwierdzenia. Integracja nie steruje lampką, budzikami ani dźwiękiem.
+Odczyt Bluetooth sprawdzono na JBL Horizon 3 z firmware 26.42.5. Do testów sterowania w HA użyto symulatora. Zmiany jasności na sprzęcie i jednoczesne odtwarzanie muzyki wymagają jeszcze potwierdzenia.
 
-## Co jeszcze oferuje JBL One
+## Funkcje JBL One
 
 | Funkcja | Ustawienia w aplikacji |
 | --- | --- |
@@ -34,3 +34,9 @@ Odczyt Bluetooth sprawdzono na JBL Horizon 3 z firmware 26.42.5. Do testów ster
 | Radio | Wyszukiwanie stacji, wybór i zapisywanie ulubionych |
 
 Zestawienie dotyczy JBL One 2.9.4 na Androidzie. Dostępność opcji zależy od wersji oprogramowania i wariantu zegara. Sterowanie odtwarzaniem w HA wymaga osobnego odtwarzacza.
+
+### Lampka, jasność i temperatura barwowa
+
+Włączaj lampkę oraz reguluj jasność i temperaturę barwową w skali urządzenia od 0 do 100. Ustawienia lampki są niezależne od jasności cyfr zegara.
+
+Zmiana jasności lub barwy włącza lampkę. Po odczycie przełącznik pokazuje jej rzeczywisty stan. Aby zachować nowy poziom na później, wyłącz lampkę.
