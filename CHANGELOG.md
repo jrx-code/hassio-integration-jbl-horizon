@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Replace the generic clock with a transparent photographic rendering of the black Horizon 3 at 256 and 512 pixels.
+- Document the boundary between the integration and JBL One in Polish and English.
+- Keep the same Bluetooth protocol, setup flow, entity IDs and stored settings.
+
 ## 0.1.0
 
 - Discover JBL Horizon 3 over connectable Bluetooth and confirm setup in the UI.

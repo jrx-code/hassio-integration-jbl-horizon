@@ -1,4 +1,4 @@
-<img src="custom_components/jbl_horizon/brand/icon.png" width="92" alt="Clock at dusk">
+<img src="custom_components/jbl_horizon/brand/icon.png" width="92" alt="Black JBL Horizon 3 clock radio">
 
 # JBL Horizon 3 for Home Assistant
 
@@ -22,6 +22,18 @@ Control the clock display over local Bluetooth Low Energy. Set a dim level at ni
 | Bedtime 1 start / end | First interval, local clock time, one-minute resolution |
 
 Select active slots and configure other intervals in JBL One. The switch controls the whole schedule. Times can cross midnight. Alarms, ambient lighting, pairing and audio playback are outside this integration.
+
+### Other controls in JBL One
+
+| Feature | Home Assistant integration | JBL One |
+| --- | --- | --- |
+| Display | Manual and bedtime brightness, schedule switch, first interval | Also select active periods, clock theme, time sync, 12/24-hour format, date format and language |
+| Ambient light | — | Power, brightness and color temperature |
+| Alarms | — | Time, repeat days, sound, volume, snooze and gradual sunrise light |
+| Sleep | — | Timer, ambient sound and lighting |
+| Radio | — | Stations, scanning and presets |
+
+The list describes JBL One 2.9.4 for Android and the Horizon 3. Options depend on firmware and regional model. Audio playback from Home Assistant requires a separate media player.
 
 ### When the scheduled minimum is too bright
 
@@ -48,7 +60,7 @@ actions:
 
 The integration reads every five minutes and after a change. It serializes requests, skips identical writes and checks the reported value. A Bluetooth timeout can occur after a command reaches the clock. Refresh the entity before trying again. Move the adapter closer or close JBL One if connections fail. A reported percentage cannot measure physical luminance.
 
-This first release targets the JBL Horizon 3 advertising its original name and service. Direct BLE reads were verified with firmware 26.42.5. Home Assistant control paths were exercised with a simulated device. Physical writes and simultaneous music playback have not been verified. Other Horizon models are untested.
+This integration targets the JBL Horizon 3 advertising its original name and service. Direct BLE reads were verified with firmware 26.42.5. Home Assistant control paths were exercised with a simulated device. Physical writes and simultaneous music playback have not been verified. Other Horizon models are untested.
 
 Removing the integration stops polling and leaves saved settings on the clock. When reporting problems, include the HA and firmware versions and remove addresses, identifiers and private log content.
 
@@ -57,3 +69,5 @@ Removing the integration stops polling and leaves saved settings on the clock. W
 Use Python 3.14 in a virtual environment. Run `pip install -r requirements-test.txt` and `python -m pytest -q`. Tests use synthetic Bluetooth data. CI runs pytest, Hassfest and HACS validation.
 
 Independent community integration. JBL is a trademark of its respective owner. MIT license.
+
+The icon is a new AI-generated product illustration based on the [JBL Horizon 3 product reference](https://jp.jbl.com/HORIZON-3-FM.html).

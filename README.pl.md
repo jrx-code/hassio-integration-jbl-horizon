@@ -1,3 +1,5 @@
+<img src="custom_components/jbl_horizon/brand/icon.png" width="92" alt="Czarny radiobudzik JBL Horizon 3">
+
 # JBL Horizon 3 w Home Assistant
 
 Zmieniaj jasność cyfr zegara z HA. Po konfiguracji wystarczy lokalny Bluetooth. Telefon może mieć wyłączony Bluetooth, a muzykę nadal obsługuje dotychczasowy odtwarzacz.
@@ -20,3 +22,15 @@ Jeżeli nocne 1% świeci zbyt mocno, wyłącz harmonogram w zegarze i użyj [prz
 Odczyt odbywa się co pięć minut i po zmianie. Jeśli zabraknie potwierdzenia, odśwież stan przed kolejną próbą. Zamknij JBL One lub przesuń adapter bliżej. Po usunięciu integracji zegar zachowa nastawy.
 
 Odczyt Bluetooth sprawdzono na JBL Horizon 3 z firmware 26.42.5. Do testów sterowania w HA użyto symulatora. Zmiany jasności na sprzęcie i jednoczesne odtwarzanie muzyki wymagają jeszcze potwierdzenia. Integracja nie steruje lampką, budzikami ani dźwiękiem.
+
+## Co jeszcze oferuje JBL One
+
+| Funkcja | Ustawienia w aplikacji |
+| --- | --- |
+| Wyświetlacz | Wybór aktywnych przedziałów, wygląd zegara, synchronizacja czasu, tryb 12/24 h, format daty i język |
+| Lampka | Włączanie, jasność i temperatura barwowa |
+| Budziki | Godzina, dni tygodnia, dźwięk, głośność, drzemka i stopniowe rozjaśnianie przed pobudką |
+| Zasypianie | Minutnik, dźwięki tła i światło |
+| Radio | Wyszukiwanie stacji, wybór i zapisywanie ulubionych |
+
+Zestawienie dotyczy JBL One 2.9.4 na Androidzie. Dostępność opcji zależy od wersji oprogramowania i wariantu zegara. Sterowanie odtwarzaniem w HA wymaga osobnego odtwarzacza.
