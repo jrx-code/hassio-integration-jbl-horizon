@@ -18,7 +18,7 @@ from homeassistant.helpers.update_coordinator import (
 from .client import DOMAIN, ERRORS, MODEL, exchange
 from .protocol import Display, Value
 
-PLATFORMS = (Platform.NUMBER, Platform.SWITCH, Platform.TIME)
+PLATFORMS = (Platform.NUMBER, Platform.SWITCH, Platform.TIME, Platform.SELECT)
 
 
 class HorizonCoordinator(DataUpdateCoordinator[Display]):
@@ -44,7 +44,9 @@ class HorizonCoordinator(DataUpdateCoordinator[Display]):
     async def change(self, key: str, value: Value) -> None:
         async with self.lock:
             try:
-                actual = await exchange(self.hass, self.address, (key, value))
+                actual = await exchange(
+                    self.hass, self.address, (key, value), previous=self.data
+                )
             except ERRORS as err:
                 self.async_set_update_error(UpdateFailed("Display readback failed"))
                 raise HomeAssistantError(

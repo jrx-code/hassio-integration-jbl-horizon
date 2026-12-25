@@ -29,6 +29,7 @@ async def exchange(
     change: tuple[str, Value] | None = None,
     *,
     full: bool = False,
+    previous: Display | None = None,
 ) -> Display:
     """Never replay writes on a missing acknowledgement."""
     info = bluetooth.async_last_service_info(hass, address, connectable=True)
@@ -67,6 +68,10 @@ async def exchange(
                 key, value = change
                 payload = (await query(group.query))[3:]
                 before = group.decode(payload)
+                if key.startswith("alarm"):
+                    identity = key.split("_")[0] + "_identity"
+                    if not previous or previous.get(identity) != before.get(identity):
+                        raise ValueError("Alarm changed, refresh before editing")
                 command = group.encode(key, value, payload)
                 if key not in before:
                     raise ValueError("Unavailable setting")

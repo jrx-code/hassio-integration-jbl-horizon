@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Edit two existing alarms ordered by device ID. Set time, power, volume, one of five tones and daily, once, weekday or weekend repetition. The snooze switch applies to both. Create alarms, select radio sounds or define custom weekdays in JBL One. Changing a custom repeat pattern replaces it.
+
 ## 0.2.0
 
 - Switch ambient light on or off and adjust brightness and color temperature independently on the clock's native 0–100 scale.

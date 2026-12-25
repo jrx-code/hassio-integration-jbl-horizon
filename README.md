@@ -2,7 +2,7 @@
 
 # JBL Horizon 3 for Home Assistant
 
-Control the clock display over local Bluetooth Low Energy. Set a dim level at night and restore daytime brightness in the morning. The clock keeps its own schedule even when Home Assistant is down. No account, phone relay or cloud service is required.
+Control the clock over local Bluetooth Low Energy. Set a dim level at night and restore daytime brightness in the morning. The clock keeps its own schedule even when Home Assistant is down. No account, phone relay or cloud service is required.
 
 [Polski](README.pl.md) · [Releases](https://github.com/jrx-code/hassio-integration-jbl-horizon/releases) · [Report an issue](https://github.com/jrx-code/hassio-integration-jbl-horizon/issues)
 
@@ -29,7 +29,7 @@ Select active slots and configure other intervals in JBL One. The switch control
 | --- | --- | --- |
 | Display | Manual and bedtime brightness, schedule switch, first interval | Also select active periods, clock theme, time sync, 12/24-hour format, date format and language |
 | Ambient light | Power, brightness and color temperature | Power, brightness and color temperature |
-| Alarms | — | Time, repeat days, sound, volume, snooze and gradual sunrise light |
+| Alarms | Two existing alarms and snooze | Time, repeat days, sound, volume, snooze and gradual sunrise light |
 | Sleep | — | Timer, ambient sound and lighting |
 | Radio | — | Stations, scanning and presets |
 
@@ -77,3 +77,8 @@ The icon is a new AI-generated product illustration based on the [JBL Horizon 3 
 Switch ambient light on or off and adjust brightness and color temperature independently on the clock's native 0–100 scale.
 
 Changing either lamp slider also turns the lamp on. The switch reflects the actual power state after readback. Switch it off again to keep the new level for later.
+
+### Alarm times, repeat days, volume and snooze
+
+Edit two existing alarms ordered by device ID. Set time, power, volume, one of five tones and daily, once, weekday or weekend repetition. The snooze switch applies to both. Create alarms, select radio sounds or define custom weekdays in JBL One. Changing a custom repeat pattern replaces it.
+The tested clock rounded volume 17 down to 15. Use three-point increments. The returned value is authoritative.

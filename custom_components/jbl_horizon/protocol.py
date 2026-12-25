@@ -4,7 +4,7 @@ from datetime import time
 
 QUERY = bytes.fromhex("aa8600")
 TAGS = {"brightness": 0x81, "bedtime": 0x82, "start": 0x83, "end": 0x84, "night": 0x85}
-type Value = int | bool | time
+type Value = int | bool | time | str | bytes
 type Display = dict[str, Value]
 
 

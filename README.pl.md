@@ -40,3 +40,8 @@ Zestawienie dotyczy JBL One 2.9.4 na Androidzie. Dostępność opcji zależy od 
 Włączaj lampkę oraz reguluj jasność i temperaturę barwową w skali urządzenia od 0 do 100. Ustawienia lampki są niezależne od jasności cyfr zegara.
 
 Zmiana jasności lub barwy włącza lampkę. Po odczycie przełącznik pokazuje jej rzeczywisty stan. Aby zachować nowy poziom na później, wyłącz lampkę.
+
+### Budziki, dni tygodnia, głośność i drzemka
+
+Steruj dwoma zapisanymi budzikami według identyfikatora zegara. Ustaw godzinę, włączenie, głośność, jeden z pięciu sygnałów i powtarzanie. Drzemka jest wspólna. Dodawanie budzików, wybór radia i własnych dni pozostają w JBL One. Zmiana trybu powtarzania zastępuje własny zestaw dni.
+Zegar zaokrąglił głośność 17 do 15. Suwak używa kroków co trzy punkty. Po każdej zmianie sprawdź odczyt z zegara.

@@ -13,3 +13,35 @@ def test_lamp():
         read_lamp(data[:-1])
     with pytest.raises(ValueError):
         write_lamp("lamp_level", 101, data)
+
+
+def test_alarms():
+    from custom_components.jbl_horizon.controls import (
+        read_alarms,
+        read_snooze,
+        write_alarm,
+        write_snooze,
+    )
+
+    row = bytes.fromhex(
+        "720201007301027401037603060a007701017801007901107a0202047c03053b007d0101"
+    )
+    payload = bytes([0, len(row)]) + row
+    original = read_alarms(payload)
+    assert original["alarm1_repeat"] == "weekdays"
+    assert original["alarm1_volume"] == 16
+    assert (
+        write_alarm("alarm1_volume", 12, payload).hex()
+        == "aa89247101c2720201007603060a007d01017c03053b007401037a02020477010179010c780100"
+    )
+    assert read_snooze(bytes.fromhex("02037e0100")) == dict(snooze=False)
+    assert write_snooze("snooze", True, b"").hex() == "aa89067101c67e0101"
+    with pytest.raises(ValueError):
+        read_alarms(payload[:-1])
+    with pytest.raises(ValueError):
+        write_alarm("alarm2_volume", 10, payload)
+    with pytest.raises(ValueError):
+        read_alarms(payload + payload[1:])
+
+    with pytest.raises(ValueError):
+        write_alarm("alarm1_volume", 17, payload)

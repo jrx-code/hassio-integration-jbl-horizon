@@ -35,6 +35,12 @@
       },
       "lamp_temperature": {
         "name": "Lamp color temperature"
+      },
+      "alarm1_volume": {
+        "name": "Alarm 1 volume"
+      },
+      "alarm2_volume": {
+        "name": "Alarm 2 volume"
       }
     },
     "time": {
@@ -43,6 +49,12 @@
       },
       "end": {
         "name": "Bedtime 1 end"
+      },
+      "alarm1_time": {
+        "name": "Alarm 1 time"
+      },
+      "alarm2_time": {
+        "name": "Alarm 2 time"
       }
     },
     "switch": {
@@ -51,6 +63,29 @@
       },
       "lamp": {
         "name": "Ambient light"
+      },
+      "snooze": {
+        "name": "Snooze"
+      },
+      "alarm1_enabled": {
+        "name": "Alarm 1 enabled"
+      },
+      "alarm2_enabled": {
+        "name": "Alarm 2 enabled"
+      }
+    },
+    "select": {
+      "alarm1_repeat": {
+        "name": "Alarm 1 repeat"
+      },
+      "alarm1_sound": {
+        "name": "Alarm 1 sound"
+      },
+      "alarm2_repeat": {
+        "name": "Alarm 2 repeat"
+      },
+      "alarm2_sound": {
+        "name": "Alarm 2 sound"
       }
     }
   },

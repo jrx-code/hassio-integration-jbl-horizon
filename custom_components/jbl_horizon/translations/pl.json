@@ -35,6 +35,12 @@
       },
       "lamp_temperature": {
         "name": "Temperatura barwowa lampki"
+      },
+      "alarm1_volume": {
+        "name": "Budzik 1 – głośność"
+      },
+      "alarm2_volume": {
+        "name": "Budzik 2 – głośność"
       }
     },
     "time": {
@@ -43,6 +49,12 @@
       },
       "end": {
         "name": "Koniec pierwszego przedziału"
+      },
+      "alarm1_time": {
+        "name": "Budzik 1 – godzina"
+      },
+      "alarm2_time": {
+        "name": "Budzik 2 – godzina"
       }
     },
     "switch": {
@@ -51,6 +63,29 @@
       },
       "lamp": {
         "name": "Lampka"
+      },
+      "snooze": {
+        "name": "Drzemka"
+      },
+      "alarm1_enabled": {
+        "name": "Budzik 1 – włączony"
+      },
+      "alarm2_enabled": {
+        "name": "Budzik 2 – włączony"
+      }
+    },
+    "select": {
+      "alarm1_repeat": {
+        "name": "Budzik 1 – powtarzanie"
+      },
+      "alarm1_sound": {
+        "name": "Budzik 1 – dźwięk"
+      },
+      "alarm2_repeat": {
+        "name": "Budzik 2 – powtarzanie"
+      },
+      "alarm2_sound": {
+        "name": "Budzik 2 – dźwięk"
       }
     }
   },

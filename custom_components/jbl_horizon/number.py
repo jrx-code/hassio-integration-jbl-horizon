@@ -27,6 +27,7 @@ class HorizonBrightness(HorizonEntity, NumberEntity):
         self.spec = controls("number").get(key)
         if self.spec:
             self._attr_native_max_value = self.spec.high
+            self._attr_native_step = self.spec.step
             self._attr_native_unit_of_measurement = self.spec.unit
 
     @property

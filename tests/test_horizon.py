@@ -101,6 +101,11 @@ class Fake:
         if msg == bytes.fromhex("aa7a00"):
             self.cb(None, bytes.fromhex("aa7b0971010072010c73011b"))
             return
+        if msg[1] == 120:
+            self.cb(
+                None, bytes.fromhex("aa790100" if msg[3] == 0 else "aa790502037e0100")
+            )
+            return
         if msg == QUERY:
             self.cb(None, b"\xaa\x00")
             self.cb(None, self.state)
@@ -154,7 +159,7 @@ async def test_lifecycle(hass, enable_custom_integrations, fake):
         ids = {
             s.entity_id for s in hass.states.async_all() if "jbl_horizon" in s.entity_id
         }
-        assert len(ids) == 8
+        assert len(ids) == 19
         coordinator = entry.runtime_data
         with pytest.raises(HomeAssistantError):
             await coordinator.change("night", 4)

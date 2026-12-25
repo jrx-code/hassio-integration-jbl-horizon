@@ -12,6 +12,12 @@
       },
       "lamp_temperature": {
         "default": "mdi:thermometer"
+      },
+      "alarm1_volume": {
+        "default": "mdi:volume-medium"
+      },
+      "alarm2_volume": {
+        "default": "mdi:volume-medium"
       }
     },
     "time": {
@@ -20,6 +26,12 @@
       },
       "end": {
         "default": "mdi:weather-sunset-up"
+      },
+      "alarm1_time": {
+        "default": "mdi:clock-outline"
+      },
+      "alarm2_time": {
+        "default": "mdi:clock-outline"
       }
     },
     "switch": {
@@ -28,6 +40,29 @@
       },
       "lamp": {
         "default": "mdi:lamp"
+      },
+      "snooze": {
+        "default": "mdi:alarm-snooze"
+      },
+      "alarm1_enabled": {
+        "default": "mdi:alarm"
+      },
+      "alarm2_enabled": {
+        "default": "mdi:alarm"
+      }
+    },
+    "select": {
+      "alarm1_repeat": {
+        "default": "mdi:calendar-week"
+      },
+      "alarm1_sound": {
+        "default": "mdi:music-note"
+      },
+      "alarm2_repeat": {
+        "default": "mdi:calendar-week"
+      },
+      "alarm2_sound": {
+        "default": "mdi:music-note"
       }
     }
   }
