@@ -64,6 +64,10 @@ This integration targets the JBL Horizon 3 advertising its original name and ser
 
 Removing the integration stops polling and leaves saved settings on the clock. When reporting problems, include the HA and firmware versions and remove addresses, identifiers and private log content.
 
+## Languages
+
+The integration is available in English, Polish, Czech, German and Spanish. Home Assistant picks the one set in your profile.
+
 ## Development
 
 Use Python 3.14 in a virtual environment. Run `pip install -r requirements-test.txt` and `python -m pytest -q`. Tests use synthetic Bluetooth data. CI runs pytest, Hassfest and HACS validation.
@@ -74,7 +78,7 @@ The icon is a new AI-generated product illustration based on the [JBL Horizon 3 
 
 ### Ambient light power, brightness and color temperature
 
-Switch ambient light on or off and adjust brightness and color temperature independently on the clock's native 0–100 scale.
+Switch ambient light on or off and adjust brightness and color temperature independently. Brightness is a percentage. Color temperature is in mired, from 119 (cool, about 8400 K) to 420 (warm, about 2380 K). The clock stores a 0 to 100 level, so Home Assistant shows the nearest step. The scale is matched to the slider colors in JBL One, not measured with an instrument.
 
 Changing either lamp slider also turns the lamp on. The switch reflects the actual power state after readback. Switch it off again to keep the new level for later.
 
@@ -96,5 +100,18 @@ Configure the sleep timer, five nature sounds and sleep light settings. Switchin
 Start or stop the built-in tuner. Select FM or DAB presets by slot. The selector requires a saved station. Manage presets and scanning in JBL One. Tuning may switch the current audio source.
 
 ### Clock theme, language and date format
+
+JBL One shows the themes as pictures without names, so the labels here describe their look:
+
+| Value | Label |
+| --- | --- |
+| `theme_1` | No screen saver |
+| `theme_2` | Dotted digits |
+| `theme_3` | Large digits |
+| `theme_4` | Hands with 12, 3, 6, 9 |
+| `theme_5` | Hands only |
+| `theme_6` | Hands with hour marks |
+| `theme_7` | Hands with Roman numerals |
+| `theme_8` | Hands in a ring |
 
 Change the clock theme, time format and language. Date format is read-only because the tested clock ignored changes. The language list follows the clock firmware. The language of Home Assistant is independent.

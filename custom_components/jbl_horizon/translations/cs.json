@@ -1,0 +1,243 @@
+{
+  "title": "JBL Horizon 3",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "JBL Horizon 3",
+        "description": "Vyberte hodiny v dosahu adaptéru Bluetooth, který podporuje připojení.",
+        "data": {
+          "address": "Hodiny"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "JBL Horizon 3",
+        "description": "Nastavit ovládání displeje pro hodiny s adresou {address}?"
+      }
+    },
+    "abort": {
+      "already_configured": "Hodiny jsou již nastaveny.",
+      "no_devices_found": "Nebyl nalezen žádný nový JBL Horizon 3. Zkontrolujte dosah Bluetooth.",
+      "not_supported": "Nepodporované hodiny.",
+      "cannot_connect": "Nelze načíst nastavení displeje. Zavřete JBL One a zkontrolujte dosah Bluetooth."
+    }
+  },
+  "entity": {
+    "number": {
+      "brightness": {
+        "name": "Jas displeje"
+      },
+      "night": {
+        "name": "Noční jas"
+      },
+      "lamp_level": {
+        "name": "Jas lampičky"
+      },
+      "lamp_temperature": {
+        "name": "Teplota barvy lampičky"
+      },
+      "alarm1_volume": {
+        "name": "Budík 1: hlasitost"
+      },
+      "alarm2_volume": {
+        "name": "Budík 2: hlasitost"
+      },
+      "sleep_minutes": {
+        "name": "Časovač usínání"
+      },
+      "sleep_level": {
+        "name": "Jas při usínání"
+      },
+      "sleep_temperature": {
+        "name": "Teplota barvy při usínání"
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Noční režim 1: začátek"
+      },
+      "end": {
+        "name": "Noční režim 1: konec"
+      },
+      "alarm1_time": {
+        "name": "Budík 1: čas"
+      },
+      "alarm2_time": {
+        "name": "Budík 2: čas"
+      },
+      "alarm1_light_time": {
+        "name": "Budík 1: začátek rozsvěcení"
+      },
+      "alarm2_light_time": {
+        "name": "Budík 2: začátek rozsvěcení"
+      }
+    },
+    "switch": {
+      "bedtime": {
+        "name": "Noční plán"
+      },
+      "lamp": {
+        "name": "Lampička"
+      },
+      "snooze": {
+        "name": "Odložení budíku"
+      },
+      "alarm1_enabled": {
+        "name": "Budík 1: zapnutý"
+      },
+      "alarm2_enabled": {
+        "name": "Budík 2: zapnutý"
+      },
+      "alarm1_sunrise": {
+        "name": "Budík 1: východ slunce"
+      },
+      "alarm1_light": {
+        "name": "Budík 1: světlo pro probuzení"
+      },
+      "alarm2_sunrise": {
+        "name": "Budík 2: východ slunce"
+      },
+      "alarm2_light": {
+        "name": "Budík 2: světlo pro probuzení"
+      },
+      "sleep_enabled": {
+        "name": "Režim usínání"
+      },
+      "sleep_light": {
+        "name": "Světlo při usínání"
+      },
+      "radio": {
+        "name": "Rádio"
+      }
+    },
+    "select": {
+      "alarm1_repeat": {
+        "name": "Budík 1: opakování",
+        "state": {
+          "daily": "Každý den",
+          "once": "Jednou",
+          "weekdays": "Pracovní dny",
+          "weekends": "Víkendy",
+          "custom": "Vlastní dny"
+        }
+      },
+      "alarm1_sound": {
+        "name": "Budík 1: zvuk",
+        "state": {
+          "tone_1": "Úsvit (Daybreak)",
+          "tone_2": "Sluneční paprsek (Sunbeam)",
+          "tone_3": "Jemná zvonkohra (Soft Chimes)",
+          "tone_4": "Les (Forest)",
+          "tone_5": "Bzučák (Buzzer)",
+          "radio": "Rádio",
+          "other": "Jiný"
+        }
+      },
+      "alarm2_repeat": {
+        "name": "Budík 2: opakování",
+        "state": {
+          "daily": "Každý den",
+          "once": "Jednou",
+          "weekdays": "Pracovní dny",
+          "weekends": "Víkendy",
+          "custom": "Vlastní dny"
+        }
+      },
+      "alarm2_sound": {
+        "name": "Budík 2: zvuk",
+        "state": {
+          "tone_1": "Úsvit (Daybreak)",
+          "tone_2": "Sluneční paprsek (Sunbeam)",
+          "tone_3": "Jemná zvonkohra (Soft Chimes)",
+          "tone_4": "Les (Forest)",
+          "tone_5": "Bzučák (Buzzer)",
+          "radio": "Rádio",
+          "other": "Jiný"
+        }
+      },
+      "sleep_sound": {
+        "name": "Zvuk při usínání",
+        "state": {
+          "forest": "Les",
+          "ocean": "Oceán",
+          "rain": "Déšť",
+          "wind_chime": "Zvonkohra ve větru",
+          "camp_fire": "Táborák",
+          "radio": "Rádio",
+          "other": "Jiný"
+        }
+      },
+      "sleep_mode": {
+        "name": "Efekt světla při usínání",
+        "state": {
+          "steady": "Stálé",
+          "breathing": "Pulzující"
+        }
+      },
+      "station": {
+        "name": "Uložená stanice"
+      },
+      "theme": {
+        "name": "Vzhled hodin",
+        "state": {
+          "theme_1": "Bez spořiče",
+          "theme_2": "Tečkované číslice",
+          "theme_3": "Velké číslice",
+          "theme_4": "Ručičky a čísla 12, 3, 6, 9",
+          "theme_5": "Pouze ručičky",
+          "theme_6": "Ručičky a hodinové značky",
+          "theme_7": "Ručičky a římské číslice",
+          "theme_8": "Ručičky v kruhu"
+        }
+      },
+      "hour_format": {
+        "name": "Formát času",
+        "state": {
+          "12h": "12hodinový",
+          "24h": "24hodinový"
+        }
+      },
+      "language": {
+        "name": "Jazyk hodin",
+        "state": {
+          "en": "English",
+          "fr": "Français",
+          "es": "Español",
+          "pt": "Português",
+          "de": "Deutsch",
+          "it": "Italiano",
+          "nl": "Nederlands",
+          "nb": "Norsk bokmål",
+          "fi": "Suomi",
+          "ru": "Русский",
+          "sv": "Svenska",
+          "pl": "Polski",
+          "sk": "Slovenčina",
+          "da": "Dansk",
+          "ar": "العربية",
+          "ja": "日本語",
+          "ko": "한국어",
+          "zh_tw": "繁體中文",
+          "zh": "简体中文",
+          "id": "Bahasa Indonesia",
+          "pt_br": "Português (Brasil)",
+          "es_mx": "Español (México)",
+          "he": "עברית"
+        }
+      }
+    },
+    "sensor": {
+      "date_format": {
+        "name": "Formát data"
+      }
+    }
+  },
+  "exceptions": {
+    "mismatch": {
+      "message": "Hodiny nahlásily jinou hodnotu. Zkontrolujte aktuální nastavení."
+    },
+    "unconfirmed": {
+      "message": "Potvrzení přes Bluetooth selhalo. Před dalším pokusem obnovte stav hodin."
+    }
+  }
+}

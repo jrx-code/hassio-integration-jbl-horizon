@@ -1,6 +1,7 @@
 """Public fixtures use synthetic state and no installed device IDs."""
 
 import json
+import re
 from datetime import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -74,6 +75,9 @@ def test_bad_setting(key, val):
         encode(key, val)
 
 
+LANGUAGES = ("en", "pl", "cs", "de", "es")
+
+
 def test_translations():
     d = Path(client.__file__).parent
     en = json.loads((d / "strings.json").read_text())
@@ -82,7 +86,16 @@ def test_translations():
     def keys(x):
         return {k: keys(v) for k, v in x.items()} if isinstance(x, dict) else None
 
-    assert keys(en) == keys(json.loads((d / "translations/pl.json").read_text()))
+    def flat(x):
+        return [i for v in x.values() for i in flat(v)] if isinstance(x, dict) else [x]
+
+    assert {f.stem for f in (d / "translations").iterdir()} == set(LANGUAGES)
+    for language in LANGUAGES:
+        other = json.loads((d / f"translations/{language}.json").read_text())
+        assert keys(en) == keys(other), language
+        for source, text in zip(flat(en), flat(other), strict=True):
+            assert text.strip(), language
+            assert re.findall(r"{\w+}", source) == re.findall(r"{\w+}", text), text
 
 
 class Fake:
@@ -132,10 +145,10 @@ def test_option_labels():
     from custom_components.jbl_horizon.controls import controls
 
     root = Path(__file__).parents[1] / "custom_components/jbl_horizon"
-    for name in ("strings.json", "translations/en.json", "translations/pl.json"):
+    for name in ("strings.json", *(f"translations/{i}.json" for i in LANGUAGES)):
         labels = json.loads((root / name).read_text())["entity"]["select"]
         for key, control in controls("select").items():
-            if key.endswith(("_sound", "_repeat")) or key == "sleep_mode":
+            if key != "station":
                 assert set(control.options) <= set(labels[key]["state"]), (name, key)
 
 
@@ -181,6 +194,17 @@ async def test_lifecycle(hass, enable_custom_integrations, fake):
         }
         assert len(ids) == 38
         coordinator = entry.runtime_data
+        lamp = next(i for i in ids if i.endswith("lamp_color_temperature"))
+        state = hass.states.get(lamp)
+        # The fake lamp reports level 27.
+        assert state.state == "145"
+        assert state.attributes["unit_of_measurement"] == "mired"
+        assert (state.attributes["min"], state.attributes["max"]) == (119, 420)
+        with pytest.raises(HomeAssistantError):
+            await hass.services.async_call(
+                "number", "set_value", {"entity_id": lamp, "value": 250}, blocking=True
+            )
+        assert fake.writes[-1].hex() == "aa8003730142"
         with pytest.raises(HomeAssistantError):
             await coordinator.change("night", 4)
         assert coordinator.data["night"] == 3

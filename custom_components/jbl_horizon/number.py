@@ -1,10 +1,10 @@
-"""Clock brightness levels."""
+"""Clock levels and lamp color temperature."""
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import PERCENTAGE
 
 from . import HorizonEntity, HorizonEntry
-from .controls import controls
+from .controls import MIREDS, controls, level_from_mired
 
 
 async def async_setup_entry(hass, entry: HorizonEntry, async_add_entities):
@@ -38,9 +38,15 @@ class HorizonBrightness(HorizonEntity, NumberEntity):
 
     @property
     def native_value(self):
-        return self.coordinator.data.get(self.key)
+        value = self.coordinator.data.get(self.key)
+        if value is not None and self.native_unit_of_measurement == "mired":
+            return MIREDS[value]
+        return value
 
     async def async_set_native_value(self, value: float) -> None:
         if int(value) != value:
             raise ValueError("Whole numbers only")
-        await self.coordinator.change(self.key, int(value))
+        value = int(value)
+        if self.native_unit_of_measurement == "mired":
+            value = level_from_mired(value)
+        await self.coordinator.change(self.key, value)

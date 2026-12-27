@@ -37,7 +37,7 @@ Zestawienie dotyczy JBL One 2.9.4 na Androidzie. Dostępność opcji zależy od 
 
 ### Lampka, jasność i temperatura barwowa
 
-Włączaj lampkę oraz reguluj jasność i temperaturę barwową w skali urządzenia od 0 do 100. Ustawienia lampki są niezależne od jasności cyfr zegara.
+Włączaj lampkę oraz reguluj jasność w procentach i temperaturę barwową w miredach, od 119 (zimna, ok. 8400 K) do 420 (ciepła, ok. 2380 K). Zegar zapisuje poziom od 0 do 100, dlatego HA pokazuje najbliższy krok. Skalę dopasowano do kolorów suwaka w JBL One, bez pomiaru przyrządem. Ustawienia lampki są niezależne od jasności cyfr zegara.
 
 Zmiana jasności lub barwy włącza lampkę. Po odczycie przełącznik pokazuje jej rzeczywisty stan. Aby zachować nowy poziom na później, wyłącz lampkę.
 
@@ -60,4 +60,8 @@ Włącz lub zatrzymaj radio. Wybierz stację FM lub DAB według numeru. Lista wy
 
 ### Motyw zegara, język i format daty
 
-Wybierz motyw zegara, format godziny i język. Format daty jest tylko do odczytu, ponieważ zegar ignorował próby zmiany. Lista języków pochodzi z zegara. Język interfejsu Home Assistant ustawiasz osobno.
+Wybierz motyw zegara, format godziny i język. JBL One pokazuje motywy tylko jako obrazki, więc nazwy w HA opisują ich wygląd. Format daty jest tylko do odczytu, ponieważ zegar ignorował próby zmiany. Lista języków pochodzi z zegara. Język interfejsu Home Assistant ustawiasz osobno.
+
+### Języki integracji
+
+Polski, angielski, czeski, niemiecki i hiszpański. HA wybiera język z profilu użytkownika.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- **Breaking:** Lamp color temperature and Sleep color temperature now use mired, from 119 (cool) to 420 (warm), instead of 0 to 100%. Update automations that set or compare these two numbers. The clock itself only knows a 0 to 100 level. The scale is matched to the slider colors in JBL One, not measured with an instrument.
+- Describe the eight clock themes by their look, for example Large digits or Hands with Roman numerals. JBL One shows them only as pictures without names. Clock language and time format have readable labels too. Stored option values are unchanged.
+- Add Czech, German and Spanish translations.
+
 ## 0.7.1
 
 - Show the five alarm sounds under their JBL One names: Daybreak, Sunbeam, Soft Chimes, Forest and Buzzer. Alarm repetition, sleep sounds and sleep light effects now have readable labels too. Stored option values are unchanged, so existing automations keep working.

@@ -1,0 +1,243 @@
+{
+  "title": "JBL Horizon 3",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "JBL Horizon 3",
+        "description": "Elige un reloj al alcance de un adaptador Bluetooth que admita conexiones.",
+        "data": {
+          "address": "Reloj"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "JBL Horizon 3",
+        "description": "¿Configurar el control de la pantalla del reloj con la dirección {address}?"
+      }
+    },
+    "abort": {
+      "already_configured": "El reloj ya está configurado.",
+      "no_devices_found": "No se ha encontrado ningún JBL Horizon 3 nuevo. Comprueba la cobertura Bluetooth.",
+      "not_supported": "Reloj no compatible.",
+      "cannot_connect": "No se puede leer la pantalla. Cierra JBL One y comprueba el alcance de Bluetooth."
+    }
+  },
+  "entity": {
+    "number": {
+      "brightness": {
+        "name": "Brillo de la pantalla"
+      },
+      "night": {
+        "name": "Brillo nocturno"
+      },
+      "lamp_level": {
+        "name": "Brillo de la lámpara"
+      },
+      "lamp_temperature": {
+        "name": "Temperatura de color de la lámpara"
+      },
+      "alarm1_volume": {
+        "name": "Alarma 1: volumen"
+      },
+      "alarm2_volume": {
+        "name": "Alarma 2: volumen"
+      },
+      "sleep_minutes": {
+        "name": "Temporizador para dormir"
+      },
+      "sleep_level": {
+        "name": "Brillo al dormir"
+      },
+      "sleep_temperature": {
+        "name": "Temperatura de color al dormir"
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Horario nocturno 1: inicio"
+      },
+      "end": {
+        "name": "Horario nocturno 1: fin"
+      },
+      "alarm1_time": {
+        "name": "Alarma 1: hora"
+      },
+      "alarm2_time": {
+        "name": "Alarma 2: hora"
+      },
+      "alarm1_light_time": {
+        "name": "Alarma 1: inicio de la luz"
+      },
+      "alarm2_light_time": {
+        "name": "Alarma 2: inicio de la luz"
+      }
+    },
+    "switch": {
+      "bedtime": {
+        "name": "Programación nocturna"
+      },
+      "lamp": {
+        "name": "Luz ambiental"
+      },
+      "snooze": {
+        "name": "Repetición de alarma"
+      },
+      "alarm1_enabled": {
+        "name": "Alarma 1: activada"
+      },
+      "alarm2_enabled": {
+        "name": "Alarma 2: activada"
+      },
+      "alarm1_sunrise": {
+        "name": "Alarma 1: amanecer"
+      },
+      "alarm1_light": {
+        "name": "Alarma 1: luz para despertar"
+      },
+      "alarm2_sunrise": {
+        "name": "Alarma 2: amanecer"
+      },
+      "alarm2_light": {
+        "name": "Alarma 2: luz para despertar"
+      },
+      "sleep_enabled": {
+        "name": "Modo para dormir"
+      },
+      "sleep_light": {
+        "name": "Luz para dormir"
+      },
+      "radio": {
+        "name": "Radio"
+      }
+    },
+    "select": {
+      "alarm1_repeat": {
+        "name": "Alarma 1: repetición",
+        "state": {
+          "daily": "Todos los días",
+          "once": "Una vez",
+          "weekdays": "Entre semana",
+          "weekends": "Fines de semana",
+          "custom": "Días personalizados"
+        }
+      },
+      "alarm1_sound": {
+        "name": "Alarma 1: sonido",
+        "state": {
+          "tone_1": "Alba (Daybreak)",
+          "tone_2": "Rayo de sol (Sunbeam)",
+          "tone_3": "Campanillas suaves (Soft Chimes)",
+          "tone_4": "Bosque (Forest)",
+          "tone_5": "Zumbador (Buzzer)",
+          "radio": "Radio",
+          "other": "Otro"
+        }
+      },
+      "alarm2_repeat": {
+        "name": "Alarma 2: repetición",
+        "state": {
+          "daily": "Todos los días",
+          "once": "Una vez",
+          "weekdays": "Entre semana",
+          "weekends": "Fines de semana",
+          "custom": "Días personalizados"
+        }
+      },
+      "alarm2_sound": {
+        "name": "Alarma 2: sonido",
+        "state": {
+          "tone_1": "Alba (Daybreak)",
+          "tone_2": "Rayo de sol (Sunbeam)",
+          "tone_3": "Campanillas suaves (Soft Chimes)",
+          "tone_4": "Bosque (Forest)",
+          "tone_5": "Zumbador (Buzzer)",
+          "radio": "Radio",
+          "other": "Otro"
+        }
+      },
+      "sleep_sound": {
+        "name": "Sonido para dormir",
+        "state": {
+          "forest": "Bosque",
+          "ocean": "Océano",
+          "rain": "Lluvia",
+          "wind_chime": "Carillón de viento",
+          "camp_fire": "Hoguera",
+          "radio": "Radio",
+          "other": "Otro"
+        }
+      },
+      "sleep_mode": {
+        "name": "Efecto de luz al dormir",
+        "state": {
+          "steady": "Fijo",
+          "breathing": "Pulsante"
+        }
+      },
+      "station": {
+        "name": "Emisora guardada"
+      },
+      "theme": {
+        "name": "Tema del reloj",
+        "state": {
+          "theme_1": "Sin salvapantallas",
+          "theme_2": "Dígitos de puntos",
+          "theme_3": "Dígitos grandes",
+          "theme_4": "Agujas con 12, 3, 6, 9",
+          "theme_5": "Solo agujas",
+          "theme_6": "Agujas con marcas horarias",
+          "theme_7": "Agujas con números romanos",
+          "theme_8": "Agujas en un anillo"
+        }
+      },
+      "hour_format": {
+        "name": "Formato de hora",
+        "state": {
+          "12h": "12 horas",
+          "24h": "24 horas"
+        }
+      },
+      "language": {
+        "name": "Idioma del reloj",
+        "state": {
+          "en": "English",
+          "fr": "Français",
+          "es": "Español",
+          "pt": "Português",
+          "de": "Deutsch",
+          "it": "Italiano",
+          "nl": "Nederlands",
+          "nb": "Norsk bokmål",
+          "fi": "Suomi",
+          "ru": "Русский",
+          "sv": "Svenska",
+          "pl": "Polski",
+          "sk": "Slovenčina",
+          "da": "Dansk",
+          "ar": "العربية",
+          "ja": "日本語",
+          "ko": "한국어",
+          "zh_tw": "繁體中文",
+          "zh": "简体中文",
+          "id": "Bahasa Indonesia",
+          "pt_br": "Português (Brasil)",
+          "es_mx": "Español (México)",
+          "he": "עברית"
+        }
+      }
+    },
+    "sensor": {
+      "date_format": {
+        "name": "Formato de fecha"
+      }
+    }
+  },
+  "exceptions": {
+    "mismatch": {
+      "message": "El reloj ha devuelto un valor distinto. Comprueba el ajuste actual."
+    },
+    "unconfirmed": {
+      "message": "Ha fallado la confirmación por Bluetooth. Actualiza el reloj antes de volver a intentarlo."
+    }
+  }
+}

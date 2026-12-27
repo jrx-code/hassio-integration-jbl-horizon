@@ -156,3 +156,15 @@ def test_clock():
     ]:
         with pytest.raises(ValueError):
             write_clock(k, v, p)
+
+
+def test_mired_scale():
+    from custom_components.jbl_horizon.controls import MIREDS, level_from_mired
+
+    assert (MIREDS[0], MIREDS[100]) == (119, 420)
+    assert list(MIREDS) == sorted(MIREDS)
+    # Neutral white and 4000 K sit one and two thirds along the slider.
+    assert abs(MIREDS[33] - 152) <= 1 and abs(MIREDS[67] - 250) <= 2
+    for level, mired in enumerate(MIREDS):
+        assert MIREDS[level_from_mired(mired)] == mired
+        assert abs(level_from_mired(mired) - level) <= 1

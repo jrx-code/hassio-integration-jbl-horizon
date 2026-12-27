@@ -178,13 +178,52 @@
         "name": "Saved station"
       },
       "theme": {
-        "name": "Clock theme"
+        "name": "Clock theme",
+        "state": {
+          "theme_1": "No screen saver",
+          "theme_2": "Dotted digits",
+          "theme_3": "Large digits",
+          "theme_4": "Hands with 12, 3, 6, 9",
+          "theme_5": "Hands only",
+          "theme_6": "Hands with hour marks",
+          "theme_7": "Hands with Roman numerals",
+          "theme_8": "Hands in a ring"
+        }
       },
       "hour_format": {
-        "name": "Time format"
+        "name": "Time format",
+        "state": {
+          "12h": "12-hour",
+          "24h": "24-hour"
+        }
       },
       "language": {
-        "name": "Clock language"
+        "name": "Clock language",
+        "state": {
+          "en": "English",
+          "fr": "Français",
+          "es": "Español",
+          "pt": "Português",
+          "de": "Deutsch",
+          "it": "Italiano",
+          "nl": "Nederlands",
+          "nb": "Norsk bokmål",
+          "fi": "Suomi",
+          "ru": "Русский",
+          "sv": "Svenska",
+          "pl": "Polski",
+          "sk": "Slovenčina",
+          "da": "Dansk",
+          "ar": "العربية",
+          "ja": "日本語",
+          "ko": "한국어",
+          "zh_tw": "繁體中文",
+          "zh": "简体中文",
+          "id": "Bahasa Indonesia",
+          "pt_br": "Português (Brasil)",
+          "es_mx": "Español (México)",
+          "he": "עברית"
+        }
       }
     },
     "sensor": {

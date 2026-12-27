@@ -60,6 +60,25 @@ def flag(value):
     return int(value)
 
 
+def _mireds():
+    # Colors of the JBL One slider, from cool at 0 to warm at 100, matched to
+    # black-body temperatures: #D3EBFF, #FFFFFF, #FFCFA5 and #FF9C39.
+    stops = [1_000_000 / kelvin for kelvin in (8400, 6600, 4000, 2380)]
+    result = []
+    for level in range(101):
+        index = min(level * 3 // 100, 2)
+        share = level * 3 / 100 - index
+        result.append(round(stops[index] * (1 - share) + stops[index + 1] * share))
+    return tuple(result)
+
+
+MIREDS = _mireds()
+
+
+def level_from_mired(value):
+    return min(range(101), key=lambda level: abs(MIREDS[level] - value))
+
+
 def read_lamp(payload):
     f = unpack(payload)
     return {
@@ -82,7 +101,9 @@ GROUPS = [
         {
             "lamp": Control("switch"),
             "lamp_level": Control("number", unit="%"),
-            "lamp_temperature": Control("number", unit="%"),
+            "lamp_temperature": Control(
+                "number", low=MIREDS[0], high=MIREDS[-1], unit="mired"
+            ),
         },
     )
 ]
@@ -299,7 +320,9 @@ GROUPS.append(
             "sleep_enabled": Control("switch"),
             "sleep_light": Control("switch"),
             "sleep_level": Control("number", unit="%"),
-            "sleep_temperature": Control("number", unit="%"),
+            "sleep_temperature": Control(
+                "number", low=MIREDS[0], high=MIREDS[-1], unit="mired"
+            ),
             "sleep_mode": Control("select", options=tuple(EFFECTS.values())),
             "sleep_sound": Control("select", options=tuple(SOUNDS.values())),
             "sleep_minutes": Control("number", low=1, high=120, unit="min"),

@@ -178,13 +178,52 @@
         "name": "Zapisana stacja"
       },
       "theme": {
-        "name": "Motyw zegara"
+        "name": "Motyw zegara",
+        "state": {
+          "theme_1": "Bez wygaszacza",
+          "theme_2": "Cyfry z kropek",
+          "theme_3": "Duże cyfry",
+          "theme_4": "Wskazówki i cyfry 12, 3, 6, 9",
+          "theme_5": "Same wskazówki",
+          "theme_6": "Wskazówki i kreski godzin",
+          "theme_7": "Wskazówki i cyfry rzymskie",
+          "theme_8": "Wskazówki w okręgu"
+        }
       },
       "hour_format": {
-        "name": "Format godziny"
+        "name": "Format godziny",
+        "state": {
+          "12h": "12-godzinny",
+          "24h": "24-godzinny"
+        }
       },
       "language": {
-        "name": "Język zegara"
+        "name": "Język zegara",
+        "state": {
+          "en": "English",
+          "fr": "Français",
+          "es": "Español",
+          "pt": "Português",
+          "de": "Deutsch",
+          "it": "Italiano",
+          "nl": "Nederlands",
+          "nb": "Norsk bokmål",
+          "fi": "Suomi",
+          "ru": "Русский",
+          "sv": "Svenska",
+          "pl": "Polski",
+          "sk": "Slovenčina",
+          "da": "Dansk",
+          "ar": "العربية",
+          "ja": "日本語",
+          "ko": "한국어",
+          "zh_tw": "繁體中文",
+          "zh": "简体中文",
+          "id": "Bahasa Indonesia",
+          "pt_br": "Português (Brasil)",
+          "es_mx": "Español (México)",
+          "he": "עברית"
+        }
       }
     },
     "sensor": {
