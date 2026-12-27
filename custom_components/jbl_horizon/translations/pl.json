@@ -112,22 +112,67 @@
     },
     "select": {
       "alarm1_repeat": {
-        "name": "Budzik 1 – powtarzanie"
+        "name": "Budzik 1 – powtarzanie",
+        "state": {
+          "daily": "Codziennie",
+          "once": "Jednorazowo",
+          "weekdays": "Dni robocze",
+          "weekends": "Weekendy",
+          "custom": "Wybrane dni"
+        }
       },
       "alarm1_sound": {
-        "name": "Budzik 1 – dźwięk"
+        "name": "Budzik 1 – dźwięk",
+        "state": {
+          "tone_1": "Świt (Daybreak)",
+          "tone_2": "Promień słońca (Sunbeam)",
+          "tone_3": "Delikatne dzwonki (Soft Chimes)",
+          "tone_4": "Las (Forest)",
+          "tone_5": "Brzęczyk (Buzzer)",
+          "radio": "Radio",
+          "other": "Inny"
+        }
       },
       "alarm2_repeat": {
-        "name": "Budzik 2 – powtarzanie"
+        "name": "Budzik 2 – powtarzanie",
+        "state": {
+          "daily": "Codziennie",
+          "once": "Jednorazowo",
+          "weekdays": "Dni robocze",
+          "weekends": "Weekendy",
+          "custom": "Wybrane dni"
+        }
       },
       "alarm2_sound": {
-        "name": "Budzik 2 – dźwięk"
+        "name": "Budzik 2 – dźwięk",
+        "state": {
+          "tone_1": "Świt (Daybreak)",
+          "tone_2": "Promień słońca (Sunbeam)",
+          "tone_3": "Delikatne dzwonki (Soft Chimes)",
+          "tone_4": "Las (Forest)",
+          "tone_5": "Brzęczyk (Buzzer)",
+          "radio": "Radio",
+          "other": "Inny"
+        }
       },
       "sleep_sound": {
-        "name": "Dźwięk zasypiania"
+        "name": "Dźwięk zasypiania",
+        "state": {
+          "forest": "Las",
+          "ocean": "Ocean",
+          "rain": "Deszcz",
+          "wind_chime": "Dzwonki wietrzne",
+          "camp_fire": "Ognisko",
+          "radio": "Radio",
+          "other": "Inny"
+        }
       },
       "sleep_mode": {
-        "name": "Efekt światła przy zasypianiu"
+        "name": "Efekt światła przy zasypianiu",
+        "state": {
+          "steady": "Stałe",
+          "breathing": "Pulsujące"
+        }
       },
       "station": {
         "name": "Zapisana stacja"

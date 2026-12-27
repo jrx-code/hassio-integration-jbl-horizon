@@ -112,22 +112,67 @@
     },
     "select": {
       "alarm1_repeat": {
-        "name": "Alarm 1 repeat"
+        "name": "Alarm 1 repeat",
+        "state": {
+          "daily": "Every day",
+          "once": "Once",
+          "weekdays": "Weekdays",
+          "weekends": "Weekends",
+          "custom": "Custom days"
+        }
       },
       "alarm1_sound": {
-        "name": "Alarm 1 sound"
+        "name": "Alarm 1 sound",
+        "state": {
+          "tone_1": "Daybreak",
+          "tone_2": "Sunbeam",
+          "tone_3": "Soft Chimes",
+          "tone_4": "Forest",
+          "tone_5": "Buzzer",
+          "radio": "Radio",
+          "other": "Other"
+        }
       },
       "alarm2_repeat": {
-        "name": "Alarm 2 repeat"
+        "name": "Alarm 2 repeat",
+        "state": {
+          "daily": "Every day",
+          "once": "Once",
+          "weekdays": "Weekdays",
+          "weekends": "Weekends",
+          "custom": "Custom days"
+        }
       },
       "alarm2_sound": {
-        "name": "Alarm 2 sound"
+        "name": "Alarm 2 sound",
+        "state": {
+          "tone_1": "Daybreak",
+          "tone_2": "Sunbeam",
+          "tone_3": "Soft Chimes",
+          "tone_4": "Forest",
+          "tone_5": "Buzzer",
+          "radio": "Radio",
+          "other": "Other"
+        }
       },
       "sleep_sound": {
-        "name": "Sleep sound"
+        "name": "Sleep sound",
+        "state": {
+          "forest": "Forest",
+          "ocean": "Ocean",
+          "rain": "Rain",
+          "wind_chime": "Wind chime",
+          "camp_fire": "Camp fire",
+          "radio": "Radio",
+          "other": "Other"
+        }
       },
       "sleep_mode": {
-        "name": "Sleep light effect"
+        "name": "Sleep light effect",
+        "state": {
+          "steady": "Steady",
+          "breathing": "Breathing"
+        }
       },
       "station": {
         "name": "Saved station"

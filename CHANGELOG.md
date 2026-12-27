@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- Show the five alarm sounds under their JBL One names: Daybreak, Sunbeam, Soft Chimes, Forest and Buzzer. Alarm repetition, sleep sounds and sleep light effects now have readable labels too. Stored option values are unchanged, so existing automations keep working.
+
 ## 0.7.0
 
 - Change the clock theme, time format and language. Date format is read-only because the tested clock ignored changes. The language list follows the clock firmware. The language of Home Assistant is independent.

@@ -128,6 +128,17 @@ class Fake:
         self.closed = True
 
 
+def test_option_labels():
+    from custom_components.jbl_horizon.controls import controls
+
+    root = Path(__file__).parents[1] / "custom_components/jbl_horizon"
+    for name in ("strings.json", "translations/en.json", "translations/pl.json"):
+        labels = json.loads((root / name).read_text())["entity"]["select"]
+        for key, control in controls("select").items():
+            if key.endswith(("_sound", "_repeat")) or key == "sleep_mode":
+                assert set(control.options) <= set(labels[key]["state"]), (name, key)
+
+
 @pytest.fixture
 def fake(monkeypatch):
     monkeypatch.setattr(client.bluetooth, "async_setup", AsyncMock(return_value=True))
